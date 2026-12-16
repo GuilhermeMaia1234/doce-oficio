@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Doce Ofício Bakery · Order online</title>
+<meta name="claude:search" content="Site de uma confeitaria artesanal fictícia (projeto conceito de portfólio), em português, inglês e espanhol. Cardápio com tamanho e sabor, pedido finalizado dentro do site com sinal por Pix, código para acompanhar o status, painel da confeiteira, calculadora de bolo por número de convidados, galeria com zoom e perguntas frequentes. Visual editorial em framboesa, cacau e baunilha.">
+<meta name="description" content="Doce Ofício: handmade cakes, tarts and sweets made to order. Choose size and flavor, hold your date with a Pix deposit and track your order online.">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../imagens/icon-192.png">
+<link rel="canonical" href="https://guilhermemaia1234.github.io/doce-oficio/doce-oficio-v3/en/">
+<link rel="alternate" hreflang="pt" href="https://guilhermemaia1234.github.io/doce-oficio/doce-oficio-v3/">
+<link rel="alternate" hreflang="en" href="https://guilhermemaia1234.github.io/doce-oficio/doce-oficio-v3/en/">
+<link rel="alternate" hreflang="es" href="https://guilhermemaia1234.github.io/doce-oficio/doce-oficio-v3/es/">
+<link rel="alternate" hreflang="x-default" href="https://guilhermemaia1234.github.io/doce-oficio/doce-oficio-v3/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://guilhermemaia1234.github.io/doce-oficio/doce-oficio-v3/en/">
+<meta property="og:title" content="Doce Ofício Bakery">
+<meta property="og:description" content="Handmade cakes, tarts and sweets made to order. Order online and track your order.">
+<meta property="og:image" content="https://guilhermemaia1234.github.io/doce-oficio/doce-oficio-v3/imagens/capa.webp">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#b81e48">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--rasp:#b81e48;--rasp-d:#8d1235;--cocoa:#2a1115;--cream:light-dark(#fbf3ea,#1d0d10);--card:light-dark(#fff,#2b1519);--ink:light-dark(#2a1115,#f8ece4);--soft:light-dark(#6e5458,#cdb7b3);--line:light-dark(#efdccd,#3d2328);--pist:#a6c46b;--blush:light-dark(#f8d9de,#3a1a22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;overflow-x:clip}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.02;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(36px,5.4vw,64px)}h2 em,h1 em{font-style:italic;font-weight:500;color:var(--rasp)}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+section{padding:110px 0}
+.lead{color:var(--soft);font-size:18px;max-width:56ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;background:var(--rasp);color:#fff;font:700 16px "DM Sans",sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .25s,background .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);background:var(--rasp-d);box-shadow:0 14px 30px #b81e4840}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.btn.line:hover{background:var(--ink);color:var(--cream)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--pist);outline-offset:3px}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}.reveal.on{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ============ Barra de aviso + Cabeçalho ============ -->
+<style>
+.aviso-topo{background:var(--cocoa);color:#f3dfd6;font-size:14px;text-align:center;padding:9px 16px}
+.aviso-topo b{color:#fff}
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--cream) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.scrolled{border-color:var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:900 24px Fraunces,serif;letter-spacing:-.02em}
+.logo i{font-style:italic;font-weight:500;color:var(--rasp)}
+header nav{display:flex;gap:30px}
+header nav a{color:var(--ink);text-decoration:none;font-weight:500;position:relative}
+header nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--rasp);transform:scaleX(0);transition:transform .3s;transform-origin:left}
+header nav a:hover::after{transform:scaleX(1)}
+.sacola-btn{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;border:0;background:var(--ink);color:var(--cream);font:700 15px "DM Sans",sans-serif;cursor:pointer}
+.sacola-btn .n{min-width:22px;height:22px;border-radius:11px;background:var(--rasp);color:#fff;font-size:12px;display:grid;place-items:center;padding:0 6px}
+.sacola-btn.pulse{animation:pulse .5s}
+@keyframes pulse{50%{transform:scale(1.1)}}
+@media(max-width:880px){header nav{display:none}}
+</style>
+<div class="aviso-topo">Orders with <b>48h notice</b> · Delivery across the city · Pickup at the studio</div>
+<header id="topo">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Doce Ofício, home">
+      <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#b81e48"/><path d="M11 25h18v4a2 2 0 0 1-2 2H13a2 2 0 0 1-2-2Z" fill="#fbf3ea"/><path d="M13 25c0-5 3-9 7-9s7 4 7 9" fill="#f8d9de"/><circle cx="20" cy="13" r="3" fill="#fbf3ea"/></svg>
+      <span>Doce <i>Ofício</i></span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#cardapio">Menu</a>
+      <a href="#festas">Parties</a>
+      <a href="#historia">Our story</a>
+      <a href="#galeria">Gallery</a>
+      <a href="#duvidas">FAQ</a>
+      <a href="#" id="nav-acompanhar">Track order</a>
+    </nav>
+    <button class="sacola-btn" id="abrir-sacola" type="button" aria-label="Open bag">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      Bag <span class="n" id="contador">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ Hero ============ -->
+<style>
+.hero{padding:56px 0 90px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.hero h1{font-size:clamp(50px,7.6vw,104px);font-weight:900}
+.hero h1 em{display:inline-block}
+.hero p{font-size:19px;color:var(--soft);max-width:44ch;margin:26px 0 34px}
+.ctas{display:flex;flex-wrap:wrap;gap:14px}
+.selos{display:flex;flex-wrap:wrap;gap:26px;margin-top:44px}
+.selos div{display:flex;align-items:center;gap:10px;font-weight:500;font-size:15px}
+.selos svg{flex:none}
+.colagem{position:relative;aspect-ratio:1/1.02;overflow:visible}
+.colagem .principal{position:absolute;inset:0 8% 6% 0;border-radius:200px 200px 32px 32px;overflow:hidden;box-shadow:0 40px 80px #2a111540}
+.colagem .principal img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.colagem.on .principal img{transform:scale(1)}
+.bolha{position:absolute;border-radius:50%;overflow:hidden;border:6px solid var(--cream);box-shadow:0 20px 40px #2a111533;animation:flutua 6s ease-in-out infinite}
+.bolha img{width:100%;height:100%;object-fit:cover}
+.b1{width:34%;aspect-ratio:1;right:0;bottom:2%}
+.b2{width:24%;aspect-ratio:1;left:-6%;top:40%;animation-delay:-3s}
+@keyframes flutua{50%{transform:translateY(-14px)}}
+.giro{position:absolute;right:2%;top:2%;width:132px;height:132px;animation:gira 18s linear infinite}
+.giro text{font:700 11.5px "DM Sans",sans-serif;letter-spacing:.28em;fill:var(--ink)}
+@keyframes gira{to{transform:rotate(360deg)}}
+.giro-centro{position:absolute;right:calc(2% + 46px);top:calc(2% + 46px);width:40px;height:40px;border-radius:50%;background:var(--rasp);display:grid;place-items:center}
+@media(max-width:900px){.b2{left:0}.hero .wrap{grid-template-columns:1fr;gap:40px}.colagem{max-width:520px;margin:0 auto;width:100%}.giro{width:100px;height:100px}.giro-centro{right:calc(2% + 30px);top:calc(2% + 30px)}}
+</style>
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <h1 class="reveal">Sweets that become <em>memories.</em></h1>
+      <p class="reveal d1">Cakes, pies and bite-sized sweets made by hand with real butter, fresh fruit and fine chocolate. Pick size and flavor, fill your bag and place your order right here, with no back-and-forth chat.</p>
+      <div class="ctas reveal d2">
+        <a class="btn" href="#cardapio">See the menu
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn line" href="#festas">Order for a party</a>
+      </div>
+      <div class="selos reveal d3">
+        <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b81e48" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"/></svg>Handmade</div>
+        <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b81e48" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Baked the same day</div>
+        <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b81e48" stroke-width="2" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>City delivery</div>
+      </div>
+    </div>
+    <div class="colagem reveal" id="colagem">
+      <div class="principal"><img src="../imagens/capa.webp" alt="White naked cake decorated with fresh strawberries and chamomile flowers" width="1400" height="933" fetchpriority="high"></div>
+      <div class="bolha b1"><img src="../imagens/cupcakes.webp" alt="Cupcakes with pink frosting and colorful sprinkles" loading="lazy"></div>
+      <div class="bolha b2"><img src="../imagens/brigadeiros.webp" alt="Brigadeiros with chocolate sprinkles" loading="lazy"></div>
+      <svg class="giro" viewBox="0 0 132 132" aria-hidden="true"><defs><path id="circ" d="M66 66m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/></defs><circle cx="66" cy="66" r="64" fill="var(--cream)"/><text><textPath href="#circ">HANDMADE • HOUSE RECIPES • </textPath></text></svg>
+      <span class="giro-centro" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6Z"/></svg></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Faixa animada ============ -->
+<style>
+.faixa{background:var(--rasp);color:#fff;overflow:hidden;padding:20px 0;transform:rotate(-1.2deg) scaleX(1.03)}
+.faixa .trilho{display:flex;width:max-content;animation:corre 32s linear infinite}
+.faixa span{font:italic 500 clamp(24px,3vw,36px) Fraunces,serif;padding:0 26px;white-space:nowrap;display:flex;align-items:center;gap:52px}
+.faixa span::after{content:"";width:12px;height:12px;background:var(--pist);border-radius:50%}
+@keyframes corre{to{transform:translateX(-50%)}}
+</style>
+<div class="faixa" aria-hidden="true"><div class="trilho" id="trilho"></div></div>
+
+<!-- ============ Cardápio ============ -->
+<style>
+.topo-sec{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:46px}
+.filtros{display:flex;gap:8px;flex-wrap:wrap}
+.filtros button{min-height:46px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 15px "DM Sans",sans-serif;cursor:pointer;transition:all .25s}
+.filtros button:hover{border-color:var(--ink)}
+.filtros button[aria-pressed=true]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.prod{background:var(--card);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.prod:hover{transform:translateY(-8px);box-shadow:0 30px 60px #2a111522}
+.prod .foto{position:relative;aspect-ratio:5/4;overflow:hidden}
+.prod .foto img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.prod:hover .foto img{transform:scale(1.07)}
+.selo{position:absolute;top:14px;left:14px;background:var(--pist);color:#1f3310;font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px}
+.prod .corpo{padding:24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.prod h3{font-size:25px}
+.prod p{margin:0;color:var(--soft);font-size:15px}
+.prod .pe{margin-top:auto;padding-top:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.preco{font:700 26px Fraunces,serif;color:var(--rasp)}
+.preco small{font:500 13px "DM Sans",sans-serif;color:var(--soft)}
+.add{min-height:46px;padding:0 20px;border-radius:999px;border:0;background:var(--ink);color:var(--cream);font:700 15px "DM Sans",sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .25s,transform .2s}
+.add:hover{background:var(--rasp);color:#fff}
+.add.ok{background:var(--pist);color:#1f3310}
+.prod.destaque{grid-column:span 2;flex-direction:row}
+.prod.destaque .foto{aspect-ratio:auto;flex:1.15}
+.prod.destaque .corpo{flex:1;padding:40px;justify-content:center}
+.prod.destaque h3{font-size:clamp(30px,3.4vw,42px)}
+.prod.destaque p{font-size:17px}
+.prod.destaque .pe{margin-top:22px}
+.nota{font-size:13px;color:var(--soft);margin-top:24px}
+@media(max-width:980px){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.grade{grid-template-columns:1fr}.prod.destaque{grid-column:auto;flex-direction:column}.prod.destaque .foto{aspect-ratio:5/4}.prod.destaque .corpo{padding:24px}}
+</style>
+<section id="cardapio">
+  <div class="wrap">
+    <div class="topo-sec">
+      <div class="reveal">
+        <h2>The <em>menu</em></h2>
+        <p class="lead">Pick size and flavor, add to the bag and place your order on the site. You get a code to follow every step.</p>
+      </div>
+      <div class="filtros reveal d1" id="filtros" role="group" aria-label="Filter menu"></div>
+    </div>
+    <div class="grade" id="grade"></div>
+    <p class="nota">Products and prices are illustrative for this concept project.</p>
+  </div>
+</section>
+
+<!-- ============ Festas: calculadora ============ -->
+<style>
+.festas{background:var(--cocoa);color:#f8ece4;position:relative;overflow:hidden}
+.festas::before{content:"";position:absolute;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,#b81e4855,transparent 70%);right:-200px;top:-200px}
+.festas .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center;position:relative}
+.festas h2 em{color:#f4a3b5}
+.festas .lead{color:#d7c2bc}
+.calc{background:#fbf3ea;color:#2a1115;border-radius:32px;padding:36px;display:grid;gap:20px;box-shadow:0 40px 80px #0006}
+.calc label{display:grid;gap:8px;font-weight:700;font-size:14px}
+.calc select,.calc input[type=date],.calc input[type=text]{font:16px "DM Sans",sans-serif;min-height:50px;padding:0 14px;border-radius:14px;border:1.5px solid #e8d3c3;background:#fff;color:#2a1115;width:100%}
+.tipos{display:flex;flex-wrap:wrap;gap:8px}
+.tipos button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #e8d3c3;background:#fff;color:#2a1115;font:700 14px "DM Sans",sans-serif;cursor:pointer}
+.tipos button[aria-pressed=true]{background:#b81e48;border-color:#b81e48;color:#fff}
+.conv{display:flex;justify-content:space-between;align-items:baseline}
+.conv output{font:900 40px Fraunces,serif;color:#b81e48}
+input[type=range]{width:100%;accent-color:#b81e48;height:30px}
+.resultado{background:#f8d9de;border-radius:20px;padding:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:center}
+.resultado b{display:block;font:900 30px Fraunces,serif;color:#8d1235;line-height:1.1}
+.resultado span{font-size:13px;color:#6e5458}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:900px){.festas .wrap{grid-template-columns:1fr}}
+@media(max-width:480px){.calc{padding:24px}.row2{grid-template-columns:1fr}.resultado b{font-size:24px}}
+</style>
+<section class="festas" id="festas">
+  <div class="wrap">
+    <div class="reveal">
+      <h2>Throwing a <em>party?</em> We'll do the math.</h2>
+      <p class="lead">Tell us how many guests are coming and the type of event. We instantly show the right cake size and number of sweets, and you can send a quote request right away.</p>
+    </div>
+    <form class="calc reveal d1" id="calc" novalidate>
+      <div><div style="font-weight:700;font-size:14px;margin-bottom:8px">Type of event</div><div class="tipos" id="tipos" role="group" aria-label="Type of event"></div></div>
+      <div>
+        <div class="conv"><label for="convidados">Guests</label><output id="conv-out">40</output></div>
+        <input type="range" id="convidados" min="10" max="200" step="5" value="40">
+      </div>
+      <div class="resultado" aria-live="polite">
+        <div><b id="r-bolo">4 kg</b><span>of cake</span></div>
+        <div><b id="r-doces">200</b><span>sweets</span></div>
+        <div><b id="r-andares">2</b><span>tiers</span></div>
+      </div>
+      <div class="row2">
+        <label>Party date<input type="date" id="f-data"></label>
+        <label>Favorite flavor<select id="f-sabor"><option>Belgian chocolate</option><option>Strawberries and cream</option><option>Milk cream with berries</option><option>Dulce de leche with walnuts</option><option>Still deciding</option></select></label>
+      </div>
+      <button class="btn" type="submit" style="width:100%">Request a quote on WhatsApp</button>
+      <p style="margin:0;font-size:12.5px;color:#6e5458">Reference: about 100 g of cake and 5 sweets per guest.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ Nossa história ============ -->
+<style>
+.hist .wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:72px;align-items:center}
+.duo{position:relative;aspect-ratio:1/1.1}
+.duo .a{position:absolute;inset:0 22% 18% 0;border-radius:32px;overflow:hidden}
+.duo .b{position:absolute;right:0;bottom:0;width:52%;aspect-ratio:4/5;border-radius:32px;overflow:hidden;border:8px solid var(--cream);box-shadow:0 30px 60px #2a111530}
+.duo img{width:100%;height:100%;object-fit:cover}
+.numeros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px;border-top:1px solid var(--line);padding-top:30px}
+.numeros b{display:block;font:900 clamp(34px,4vw,48px) Fraunces,serif;color:var(--rasp);line-height:1}
+.numeros span{font-size:14px;color:var(--soft)}
+.assin{font:italic 500 26px Fraunces,serif;margin-top:28px;color:var(--ink)}
+@media(max-width:900px){.hist .wrap{grid-template-columns:1fr;gap:48px}.duo{max-width:520px}}
+</style>
+<section class="hist" id="historia">
+  <div class="wrap">
+    <div class="duo reveal">
+      <div class="a"><img src="../imagens/torta.webp" alt="Berry tart on a table with lemons and a whisk" loading="lazy"></div>
+      <div class="b"><img src="../imagens/brigadeiros.webp" alt="Brigadeiros in a heart-shaped bowl with a wooden spoon" loading="lazy"></div>
+    </div>
+    <div class="reveal d1">
+      <h2>It started in a <em>home kitchen.</em></h2>
+      <p class="lead" style="margin-top:22px">Doce Ofício was born from family recipes and the wish to make sweets the right way: no rush, no shortcuts, and ingredients we actually recognize. Every order is made for your day, never from stock.</p>
+      <p class="lead">Today we're a small studio, but the care is the same as in our very first cake.</p>
+      <div class="numeros">
+        <div><b data-conta="48">0</b><span>hours of notice for every order</span></div>
+        <div><b data-conta="100" data-suf="%">0</b><span>handmade, no preservatives</span></div>
+        <div><b data-conta="5">0</b><span>signature house recipes</span></div>
+      </div>
+      <div class="assin">— The Doce Ofício team</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Como pedir ============ -->
+<style>
+.passos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;counter-reset:p}
+.passo{background:var(--card);border-radius:28px;padding:34px;position:relative;overflow:hidden}
+.passo::before{counter-increment:p;content:counter(p);position:absolute;right:20px;top:-14px;font:900 120px Fraunces,serif;color:var(--blush);line-height:1}
+.passo h3{font-size:26px;margin:54px 0 8px;position:relative}
+.passo p{margin:0;color:var(--soft);position:relative}
+.passo svg{position:relative}
+@media(max-width:860px){.passos{grid-template-columns:1fr}}
+</style>
+<section id="como-pedir" style="padding-top:0">
+  <div class="wrap">
+    <div class="topo-sec reveal"><h2>Ordering is <em>simple.</em></h2></div>
+    <div class="passos">
+      <div class="passo reveal"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#b81e48" stroke-width="1.8" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><h3>Fill your bag</h3><p>Pick your sweets, sizes and flavors right on the menu.</p></div>
+      <div class="passo reveal d1"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#b81e48" stroke-width="1.8" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12Z"/></svg><h3>Hold your date</h3><p data-pct="Enter date and address, pay a {pct}% Pix deposit and get your order code.">Enter date and address, pay a {pct}% Pix deposit and get your order code.</p></div>
+      <div class="passo reveal d2"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#b81e48" stroke-width="1.8" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><h3>Track and receive</h3><p>Check the status any time. We deliver to your door, or you pick up at our studio.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Galeria ============ -->
+<style>
+.galeria{background:var(--card)}
+.mosaico{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px;gap:14px}
+.mosaico button{border:0;padding:0;border-radius:22px;overflow:hidden;cursor:zoom-in;position:relative;background:var(--line)}
+.mosaico img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .4s}
+.mosaico button:hover img{transform:scale(1.08)}
+.mosaico .g1{grid-column:span 2;grid-row:span 2}
+.lightbox{position:fixed;inset:0;z-index:90;background:#1a080bee;display:none;place-items:center;padding:24px}
+.lightbox.on{display:grid;animation:fade .3s}
+.lightbox img{max-height:84vh;max-width:min(1100px,100%);border-radius:20px;box-shadow:0 30px 80px #000}
+.lightbox p{color:#f3dfd6;text-align:center;margin:14px 0 0}
+.lb-x{position:absolute;top:18px;right:18px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#2a1115;font-size:24px;cursor:pointer}
+@keyframes fade{from{opacity:0}}
+@media(max-width:760px){.mosaico{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:160px}}
+</style>
+<section class="galeria" id="galeria">
+  <div class="wrap">
+    <div class="topo-sec reveal"><div><h2>From our <em>display case</em></h2><p class="lead">Tap a photo for a closer look.</p></div></div>
+    <div class="mosaico reveal" id="mosaico"></div>
+  </div>
+</section>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged photo"><button class="lb-x" id="lb-x" aria-label="Close">×</button><figure style="margin:0"><img id="lb-img" alt=""><p id="lb-cap"></p></figure></div>
+
+<!-- ============ Dúvidas ============ -->
+<style>
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:68px;font:700 19px "DM Sans",sans-serif}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:32px;height:32px;border-radius:50%;background:var(--blush) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b81e48' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/16px no-repeat;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 22px;color:var(--soft);max-width:60ch}
+@media(max-width:860px){.faq .wrap{grid-template-columns:1fr;gap:20px}}
+</style>
+<section class="faq" id="duvidas">
+  <div class="wrap">
+    <div class="reveal"><h2>Any <em>questions?</em></h2><p class="lead" style="margin-top:18px">If yours isn't here, message us on WhatsApp and we'll reply quickly.</p></div>
+    <div class="reveal d1" id="faq"></div>
+  </div>
+</section>
+
+<!-- ============ Chamada final + Rodapé ============ -->
+<style>
+.final{background:var(--rasp);color:#fff;text-align:center;padding:120px 0;position:relative;overflow:hidden}
+.final h2{font-size:clamp(44px,7vw,92px)}.final h2 em{color:#ffd3dc}
+.final p{color:#ffe2e8;font-size:19px;margin:20px auto 34px;max-width:46ch}
+.final .btn{background:#fff;color:var(--rasp-d)}.final .btn:hover{background:var(--cocoa);color:#fff}
+footer{background:var(--cocoa);color:#d7c2bc;padding:56px 0 34px;font-size:15px}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+footer h4{color:#fff;font:700 15px "DM Sans",sans-serif;margin:0 0 12px}
+footer a{color:#f3dfd6;text-decoration:none}footer a:hover{color:#fff;text-decoration:underline}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.redes{display:flex;gap:10px;margin-top:16px}
+.redes a{width:44px;height:44px;border-radius:50%;background:#ffffff14;display:grid;place-items:center}
+.creditos{border-top:1px solid #ffffff1a;margin-top:40px;padding-top:22px;font-size:13px;color:#a8908b;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:760px){footer .cols{grid-template-columns:1fr}}
+</style>
+<section class="final">
+  <div class="wrap reveal">
+    <h2>Feeling <em>tempted?</em></h2>
+    <p>Fill your bag now or talk to us directly. Your treat starts being made as soon as the order is confirmed.</p>
+    <a class="btn" id="wa-final" href="#" target="_blank" rel="noopener">Chat on WhatsApp</a>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="logo" style="color:#fff"><span>Doce <i style="color:#f4a3b5">Ofício</i></span></div>
+        <p style="margin:12px 0 0;max-width:36ch">Made-to-order artisan bakery with house recipes and real ingredients.</p>
+        <div class="redes">
+          <a id="l-insta" href="#" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg></a>
+          <a id="l-face" href="#" target="_blank" rel="noopener" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.5V11H7v4h3v7h4v-7h3l1-4h-4V8.6c0-.4.3-.6.6-.6Z"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Hours</h4><ul><li id="i-horario"></li><li id="i-endereco"></li></ul></div>
+      <div><h4>Explore</h4><ul><li><a href="#cardapio">Menu</a></li><li><a href="#festas">Parties and events</a></li><li><a href="#historia">Our story</a></li><li><a href="#duvidas">FAQ</a></li><li><a href="#" id="foot-acompanhar">Track order</a></li></ul></div>
+    </div>
+    <div class="creditos"><span>© <span id="ano"></span> Doce Ofício · Portfolio concept project</span><span>Photos: Unsplash (Jasmine Bartel, Hybrid Storytellers, Evan Brorby, Felippe Lopes, Jennifer Pallian, The Frosted Cake Studio)</span></div>
+  </div>
+</footer>
+
+<!-- ============ Sacola (gaveta) ============ -->
+<style>
+.veu{position:fixed;inset:0;background:#1a080b80;z-index:60;opacity:0;pointer-events:none;transition:opacity .35s}
+.veu.on{opacity:1;pointer-events:auto}
+.gaveta{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--cream);z-index:70;transform:translateX(100%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s .45s;display:flex;flex-direction:column}
+.gaveta.on{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.7,.2,1);box-shadow:-20px 0 60px #0003}
+.g-topo{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid var(--line)}
+.g-topo h3{font-size:28px}
+.g-x{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:22px;cursor:pointer}
+.g-itens{flex:1;overflow:auto;padding:8px 24px}
+.item{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.item img{width:72px;height:72px;border-radius:16px;object-fit:cover}
+.item b{display:block;font-size:15px}.item small{color:var(--soft)}
+.qtd{display:flex;align-items:center;gap:4px;margin-top:6px}
+.qtd button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;cursor:pointer}
+.qtd span{min-width:26px;text-align:center;font-weight:700}
+.item .sub{font:700 17px Fraunces,serif;color:var(--rasp)}
+.vazio{text-align:center;color:var(--soft);padding:60px 10px}
+.vazio svg{margin:0 auto 14px}
+.g-pe{padding:20px 24px 24px;border-top:1px solid var(--line);display:grid;gap:12px;background:var(--card)}
+.g-pe label{display:grid;gap:6px;font-size:13px;font-weight:700}
+.g-pe input,.g-pe select{font:16px "DM Sans",sans-serif;min-height:46px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink);width:100%}
+.total{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
+.total b{font:900 30px Fraunces,serif;color:var(--rasp)}
+.erro{color:#c0392b;font-size:13px;min-height:1em;margin:0}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,120px);background:var(--cocoa);color:#fff;padding:14px 22px;border-radius:999px;z-index:80;font-weight:700;transition:transform .4s cubic-bezier(.2,.7,.2,1);display:flex;gap:10px;align-items:center;box-shadow:0 14px 30px #0004}
+.toast.on{transform:translate(-50%,0)}
+.wa{position:fixed;right:20px;bottom:20px;z-index:30;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 28px #0004;transition:transform .25s}
+.wa:hover{transform:scale(1.08)}
+[hidden]{display:none!important}
+.passo-box{display:flex;flex-direction:column;flex:1;min-height:0}
+.campos{display:grid;gap:12px;padding:16px 0}
+.campos label,.opcoes label{display:grid;gap:6px;font-size:13px;font-weight:700}
+.campos input,.campos select,.campos textarea,.opcoes select{font:16px "DM Sans",sans-serif;min-height:46px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink);width:100%}
+.campos textarea{padding:10px 12px;min-height:76px;resize:vertical}
+.campos .check{display:flex;align-items:flex-start;gap:10px;font-weight:500;font-size:14px}
+.campos .check input{width:20px;min-height:20px;height:20px;margin-top:2px;accent-color:var(--rasp);flex:none}
+.dica{font-size:13px;color:var(--soft);margin:0}
+.opcoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:6px}
+.opcoes select{min-height:42px;font-size:15px}
+.resumo-linha{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--soft)}
+.resumo-linha b{color:var(--ink)}
+.g-pe .acoes{display:grid;grid-template-columns:auto 1fr;gap:10px}
+.g-pe .link{background:none;border:0;color:var(--rasp);font:700 14px "DM Sans",sans-serif;text-decoration:underline;cursor:pointer;padding:6px;justify-self:center}
+.pronto{padding:22px 24px;overflow:auto;display:grid;gap:16px;align-content:start}
+.pronto .ok-ico{width:52px;height:52px;border-radius:50%;background:var(--pist);display:grid;place-items:center}
+.codigo{font:900 38px Fraunces,serif;color:var(--rasp);letter-spacing:.04em;line-height:1}
+.pixbox{background:var(--card);border:1.5px dashed var(--rasp);border-radius:18px;padding:16px;display:grid;gap:10px}
+.pixbox textarea{font:12px ui-monospace,Menlo,monospace;width:100%;min-height:84px;border-radius:10px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink);padding:8px;resize:none}
+.aviso-demo{background:var(--blush);border-radius:12px;padding:10px 12px;font-size:13px;margin:0}
+.modal{position:fixed;inset:0;z-index:95;background:#1a080bcc;display:grid;place-items:center;padding:20px}
+.modal-card{background:var(--cream);border-radius:28px;padding:30px;width:min(460px,100%);max-height:90vh;overflow:auto;position:relative;display:grid;gap:14px}
+.modal-card h3{font-size:30px;padding-right:50px}
+.modal-x{position:absolute;top:14px;right:14px}
+.modal-card label{display:grid;gap:6px;font-size:13px;font-weight:700}
+.modal-card input{font:16px "DM Sans",sans-serif;min-height:46px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.linha{list-style:none;margin:6px 0 0;padding:0}
+.linha li{position:relative;padding:0 0 18px 34px;color:var(--soft)}
+.linha li::before{content:"";position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);background:var(--card)}
+.linha li::after{content:"";position:absolute;left:9px;top:24px;bottom:2px;width:2px;background:var(--line)}
+.linha li:last-child{padding-bottom:0}.linha li:last-child::after{display:none}
+.linha li.ok{color:var(--ink);font-weight:700}
+.linha li.ok::before{background:var(--rasp);border-color:var(--rasp)}
+.linha li.atual::before{box-shadow:0 0 0 5px var(--blush)}
+.cancelado{background:light-dark(#fdecea,#3d1713);color:light-dark(#8d1c10,#ffb4a9);border-radius:12px;padding:12px 14px;font-weight:700}
+.erro{margin:0}
+.selo{background:var(--pist)}
+</style>
+<div class="veu" id="veu"></div>
+<aside class="gaveta" id="gaveta" aria-label="Your bag" aria-hidden="true">
+  <div class="g-topo"><h3 id="g-titulo">Your bag</h3><button class="g-x" id="fechar-sacola" aria-label="Close bag">×</button></div>
+
+  <div class="passo-box" id="p-sacola">
+    <div class="g-itens" id="itens"></div>
+    <div class="g-pe" id="g-pe">
+      <div class="total"><span>Total</span><b id="total">R$ 0,00</b></div>
+      <p class="dica" id="g-dica"></p>
+      <button class="btn" id="continuar" type="button" style="width:100%">Continue</button>
+      <button class="link" type="button" id="g-acompanhar">Already ordered? Track it</button>
+    </div>
+  </div>
+
+  <form class="passo-box" id="p-dados" hidden novalidate>
+    <div class="g-itens"><div class="campos">
+      <label>Your name<input id="d-nome" autocomplete="name" placeholder="What should we call you?" required></label>
+      <label>WhatsApp<input id="d-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+1 415 555 0100 or (85) 90000-0000" required></label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <label>For when?<input type="date" id="d-data" required></label>
+        <label>Time slot<select id="d-hora"></select></label>
+      </div>
+      <p class="erro" id="d-data-msg" role="alert"></p>
+      <label>How do you want it?<select id="d-entrega"><option value="entrega">Delivery to my address</option><option value="retirada">Pickup at the studio</option></select></label>
+      <label id="d-end-wrap">Delivery address<input id="d-end" autocomplete="street-address" placeholder="Street, number, neighborhood and details"></label>
+      <label>Notes<textarea id="d-obs" placeholder="E.g. name on the cake, party theme, allergies"></textarea></label>
+      <label class="check"><input type="checkbox" id="d-aceita" checked><span>I want order updates on WhatsApp.</span></label>
+    </div></div>
+    <div class="g-pe">
+      <div class="resumo-linha"><span>Total</span><b id="d-total">R$ 0,00</b></div>
+      <div class="resumo-linha"><span id="d-sinal-l"></span><b id="d-sinal">R$ 0,00</b></div>
+      <p class="erro" id="d-erro" role="alert"></p>
+      <a class="link" id="d-fallback" href="#" target="_blank" rel="noopener" hidden>Didn't work? Send it on WhatsApp</a>
+      <div class="acoes"><button class="btn line" type="button" id="voltar" style="padding:0 20px">Back</button><button class="btn" type="submit" id="confirmar">Place order</button></div>
+    </div>
+  </form>
+
+  <div class="passo-box" id="p-pronto" hidden>
+    <div class="pronto">
+      <div class="ok-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1f3310" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <div role="status"><div style="font-weight:700;font-size:14px;color:var(--soft)">Order received! Your code:</div><div class="codigo" id="r-codigo"></div></div>
+      <p id="r-resumo" style="margin:0"></p>
+      <div class="pixbox">
+        <b id="r-pague"></b>
+        <span class="dica">In your bank app, choose Pix copy and paste and paste the code below.</span>
+        <textarea id="r-pix" readonly aria-label="Pix copy and paste code"></textarea>
+        <button class="btn" type="button" id="r-copiar">Copy Pix code</button>
+        <a class="link" id="r-comprovante" href="#" target="_blank" rel="noopener" style="text-align:center;color:var(--rasp);font-weight:700">Already paid: send receipt</a>
+      </div>
+      <p class="aviso-demo" id="r-demo" hidden>Demo mode: this order was saved only in this browser and the Pix key is fictional.</p>
+      <button class="btn line" type="button" id="r-acompanhar">Track this order</button>
+    </div>
+  </div>
+</aside>
+
+<div class="modal" id="modal-ac" role="dialog" aria-modal="true" aria-labelledby="ac-t" hidden>
+  <div class="modal-card">
+    <button class="g-x modal-x" id="ac-x" type="button" aria-label="Close">×</button>
+    <h3 id="ac-t">Track order</h3>
+    <form id="ac-form" novalidate style="display:grid;gap:12px">
+      <label>Order code<input id="ac-cod" placeholder="DO-XXXXX" autocapitalize="characters" autocomplete="off"></label>
+      <label>WhatsApp used on the order<input id="ac-tel" type="tel" inputmode="tel" placeholder="+1 415 555 0100 or (85) 90000-0000"></label>
+      <p class="erro" id="ac-erro" role="alert"></p>
+      <button class="btn" type="submit">See status</button>
+    </form>
+    <div id="ac-res" hidden aria-live="polite"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<a class="wa" id="wa-flut" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.7 15l-1.3 5 5.1-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.3-.7-2.8-1.2-4.6-4.1-4.7-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg></a>
+
+<script src="../catalogo.js"></script>
+<script>
+{
+/* =========================================================
+   CONFIGURAÇÃO — edite só esta parte
+   ========================================================= */
+const LANG = "en";
+const IMG = "../imagens/";
+const U = {"title": "Doce Ofício Bakery · Order online", "og_title": "Doce Ofício Bakery", "meta_desc": "Doce Ofício: handmade cakes, tarts and sweets made to order. Choose size and flavor, hold your date with a Pix deposit and track your order online.", "og_desc": "Handmade cakes, tarts and sweets made to order. Order online and track your order.", "og_locale": "en_US", "hero_p": "Cakes, pies and bite-sized sweets made by hand with real butter, fresh fruit and fine chocolate. Pick size and flavor, fill your bag and place your order right here, with no back-and-forth chat.", "menu_h2": "The <em>menu</em>", "menu_lead": "Pick size and flavor, add to the bag and place your order on the site. You get a code to follow every step.", "step1_h": "Fill your bag", "step1_p": "Pick your sweets, sizes and flavors right on the menu.", "step2_h": "Hold your date", "step2_p": "Enter date and address, pay a {pct}% Pix deposit and get your order code.", "step3_h": "Track and receive", "step3_p": "Check the status any time. We deliver to your door, or you pick up at our studio.", "nav_ac": "Track order", "faq": [["How far in advance do I need to order?", "We ask for 48 hours for most items. For party cakes with more than two tiers, one week is ideal."], ["Do you deliver?", "Yes, we deliver across the city. The fee depends on the neighborhood and is shared when we confirm your order."], ["What payment methods do you accept?", "We ask for a {pct}% deposit by Pix when you place the order, to hold the date. The rest is paid on delivery or pickup, by Pix, credit or debit card."], ["Can I customize flavors and decorations?", "Yes. Cakes and cupcakes can have custom colors, themes and flavor combinations. Tell us your idea in the order notes."], ["Do you have lactose-free or gluten-free options?", "Some recipes can be adapted. Ask us on WhatsApp before placing your order."]], "cat_todos": "All", "cat_bolos": "Cakes", "cat_tortas": "Tarts", "cat_docinhos": "Sweets", "selo_hit": "Bestseller", "selo_new": "New", "lbl_tamanho": "Size", "lbl_sabor": "Flavor", "add": "Add", "added": "Added ✓", "toast_added": "{n} added to bag", "cart_empty": "Your bag is empty.<br>How about starting with the chocolate cake?", "dec": "Decrease", "inc": "Increase", "t_sacola": "Your bag", "t_dados": "Your details", "t_pronto": "Order placed", "close_bag": "Close bag", "total": "Total", "dica": "Hold your date with a {pct}% Pix deposit. Delivery fee is shared at confirmation.", "continuar": "Continue", "ja_fez": "Already ordered? Track it", "f_nome": "Your name", "f_nome_ph": "What should we call you?", "f_tel": "WhatsApp", "f_tel_ph": "+1 415 555 0100 or (85) 90000-0000", "f_quando": "For when?", "f_hora": "Time slot", "f_como": "How do you want it?", "f_entrega": "Delivery to my address", "f_retirada": "Pickup at the studio", "f_end": "Delivery address", "f_end_ph": "Street, number, neighborhood and details", "f_obs": "Notes", "f_obs_ph": "E.g. name on the cake, party theme, allergies", "f_aceita": "I want order updates on WhatsApp.", "sinal_label": "Pix deposit ({pct}%)", "voltar": "Back", "confirmar": "Place order", "enviando": "Sending…", "fallback": "Didn't work? Send it on WhatsApp", "r_ok": "Order received! Your code:", "r_pague": "Pay the {v} deposit to hold the date", "r_dica": "In your bank app, choose Pix copy and paste and paste the code below.", "r_aria_pix": "Pix copy and paste code", "r_copiar": "Copy Pix code", "r_copiado": "Pix code copied", "r_comprovante": "Already paid: send receipt", "r_acomp": "Track this order", "r_demo": "Demo mode: this order was saved only in this browser and the Pix key is fictional.", "r_entrega": "Delivery to the address provided", "r_retirada": "Pickup at the studio", "r_total": "Total", "ac_t": "Track order", "ac_cod": "Order code", "ac_tel": "WhatsApp used on the order", "ac_ver": "See status", "fechar": "Close", "ac_vazio": "Enter the order code and WhatsApp number.", "ac_nao": "We couldn't find that order. Check the code and number.", "st_novo": "Order received", "st_confirmado": "Confirmed by the baker", "st_em_producao": "In production", "st_pronto": "Ready", "st_entregue": "Delivered or picked up", "st_cancelado": "This order was cancelled.", "ac_sinal": "Deposit", "ac_pago": "paid", "ac_pend": "awaiting payment", "e_data_indisponivel": "That date is full or closed. Please pick another day.", "e_antecedencia": "We need at least 48 hours notice. Please pick a later date.", "e_dados_invalidos": "Check name, WhatsApp, date and address.", "e_muitos_pedidos": "Too many orders from this number today. Please message us on WhatsApp.", "e_sem_itens": "Your bag is empty.", "e_rede": "No connection to the server right now.", "e_generico": "We couldn't complete this right now.", "v_nome": "Enter your name.", "v_tel": "Enter your WhatsApp with country code, e.g. +1 415 555 0100.", "v_data": "Choose the order date.", "v_end": "Enter the delivery address.", "wa_oi": "Hello! I'm {nome} and I'd like to place an order:", "wa_total": "Total", "wa_para": "For", "wa_entrega": "Delivery", "wa_retirada": "Pickup at the studio", "wa_obs": "Notes", "wa_pago": "Hello! I paid the deposit ({v}) for order {c}. Here is the receipt.", "wa_geral": "Hello! I found the Doce Ofício website and I'd like to place an order.", "horarios": ["9am to 12pm", "12pm to 3pm", "3pm to 6pm"]};
+
+const LOJA = {
+  whatsapp: "5585900000000",            // DDI + DDD + número, só dígitos
+  instagram: "https://instagram.com/",
+  facebook: "https://facebook.com/",
+  endereco: "Studio in the Aldeota neighborhood",
+  horario: "Mon–Sat · 9am to 6pm",
+  limitePorDia: 6,                       // máximo de encomendas por dia (modo demonstração; no Supabase vem da tabela config)
+  datasBloqueadas: ["2026-12-25","2027-01-01"],         // só no modo demonstração (no Supabase vem da tabela)
+  // Pix estático: o sinal cai direto na conta da confeiteira
+  pix: { chave:"+5585900000000", nome:"DOCE OFICIO", cidade:"FORTALEZA", sinal:0.5, demo:true }
+};
+
+// Backend (Supabase). Vazio = modo demonstração, com pedidos salvos só neste navegador.
+const BACKEND = { url:"", key:"" };       // ex.: url:"https://xxxx.supabase.co", key:"chave anon/public"
+
+// Catálogo: edite em catalogo.js. Os mesmos preços ficam na tabela produto_precos do Supabase (o servidor usa os do banco).
+const PRODUTOS = window.CATALOGO;     // vem de catalogo.js (um arquivo só para PT, EN e ES)
+
+const GALERIA = [
+  ["../imagens/capa.webp","Strawberry naked cake"],["../imagens/cookies.webp","Stuffed cookies"],["../imagens/cupcakes.webp","Decorated cupcakes"],
+  ["../imagens/brigadeiros.webp","Gourmet brigadeiros"],["../imagens/torta.webp","Berry tart"]
+];
+
+const FAQ = [["How far in advance do I need to order?", "We ask for 48 hours for most items. For party cakes with more than two tiers, one week is ideal."], ["Do you deliver?", "Yes, we deliver across the city. The fee depends on the neighborhood and is shared when we confirm your order."], ["What payment methods do you accept?", "We ask for a {pct}% deposit by Pix when you place the order, to hold the date. The rest is paid on delivery or pickup, by Pix, credit or debit card."], ["Can I customize flavors and decorations?", "Yes. Cakes and cupcakes can have custom colors, themes and flavor combinations. Tell us your idea in the order notes."], ["Do you have lactose-free or gluten-free options?", "Some recipes can be adapted. Ask us on WhatsApp before placing your order."]];
+/* ================= fim da configuração ================= */
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const brl = n => n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const wa = t => `https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent(t)}`;
+const abrirLink = url => { const a=document.createElement("a"); a.href=url; a.target="_blank"; a.rel="noopener"; document.body.appendChild(a); a.click(); a.remove(); };
+const hoje = new Date(); const pad = n => String(n).padStart(2,"0");
+const minData = (d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`)(new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate()+2));
+const dataBR = v => v ? v.split("-").reverse().join("/") : "";
+
+/* faixa */
+const frase = ["Party cakes","Tarts","Gourmet brigadeiros","Cookies","Cupcakes","Handmade","Made to order"];
+$("#trilho").innerHTML = [...frase,...frase].map(f=>`<span>${f}</span>`).join("");
+
+/* cardápio */
+const T = o => (o && (o[LANG]||o.pt)) || "";
+const cats = ["todos",...new Set(PRODUTOS.map(p=>p.cat))];
+let filtro = "todos";
+function renderFiltros(){
+  $("#filtros").innerHTML = cats.map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===filtro}">${esc(U["cat_"+c])}</button>`).join("");
+}
+function renderGrade(){
+  const lista = PRODUTOS.filter(p=>filtro==="todos"||p.cat===filtro);
+  $("#grade").innerHTML = lista.map((p,i)=>`
+    <article class="prod reveal on ${filtro==="todos"&&i===0?"destaque":""}" data-id="${esc(p.id)}">
+      <div class="foto"><img src="${esc(IMG+p.foto)}" alt="${esc(T(p.nome))}" loading="lazy">${p.selo?`<span class="selo">${esc(U["selo_"+p.selo])}</span>`:""}</div>
+      <div class="corpo">
+        <h3>${esc(T(p.nome))}</h3>
+        <p>${esc(T(p.desc))}</p>
+        <div class="opcoes">
+          ${p.vars.length>1?`<label>${esc(U.lbl_tamanho)}<select class="o-var">${p.vars.map(v=>`<option value="${esc(v.id)}">${esc(T(v.r))}</option>`).join("")}</select></label>`:""}
+          ${p.sab&&p.sab.length?`<label>${esc(U.lbl_sabor)}<select class="o-sab">${p.sab.map((s,j)=>`<option value="${j}">${esc(T(s))}</option>`).join("")}</select></label>`:""}
+        </div>
+        <div class="pe">
+          <span class="preco">${brl(p.vars[0].preco)} <small>/ ${esc(T(p.vars[0].r))}</small></span>
+          <button class="add" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>${esc(U.add)}</button>
+        </div>
+      </div>
+    </article>`).join("");
+}
+$("#grade").addEventListener("change",e=>{
+  const sel=e.target.closest(".o-var"); if(!sel) return;
+  const art=sel.closest(".prod"), p=PRODUTOS.find(x=>x.id===art.dataset.id), v=p.vars.find(x=>x.id===sel.value);
+  art.querySelector(".preco").innerHTML=`${brl(v.preco)} <small>/ ${esc(T(v.r))}</small>`;
+});
+$("#filtros").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;filtro=b.dataset.c;renderFiltros();renderGrade();});
+
+/* sacola */
+let sacola = {};
+try{ sacola = JSON.parse(localStorage.getItem("doce-sacola-v3")||"{}") || {}; }catch(_){ sacola = {}; }
+const salvar = () => { try{ localStorage.setItem("doce-sacola-v3",JSON.stringify(sacola)); }catch(_){} };
+const lista = () => Object.entries(sacola).map(([k,it])=>{
+  const p=PRODUTOS.find(x=>x.id===it.id), vr=p&&p.vars.find(x=>x.id===it.v), sab=(p&&p.sab&&it.s>=0)?p.sab[it.s]:null;
+  return (p&&vr&&it.q>0)?{k,it,p,vr,sab,sub:vr.preco*it.q}:null;
+}).filter(Boolean);
+const qtdTotal = () => lista().reduce((a,x)=>a+x.it.q,0);
+const valorTotal = () => lista().reduce((a,x)=>a+x.sub,0);
+const valorSinal = () => Math.round(valorTotal()*LOJA.pix.sinal*100)/100;
+const so = s => String(s||"").replace(/\D/g,"");
+const PCT = Math.round(LOJA.pix.sinal*100);
+const fmt = (s,o) => String(s).replace(/\{(\w+)\}/g,(m,k)=>o&&k in o?o[k]:(k==="pct"?PCT:m));
+const normTel = raw => { const s=String(raw||"").trim(), d=so(s); return s.startsWith("+")||d.length>11 ? d : "55"+d; };
+const telValido = raw => { const s=String(raw||"").trim(), d=so(s), n=normTel(s); return n.length>=10 && n.length<=15 && (s.startsWith("+") || d.length>=10); };
+
+function renderSacola(){
+  const L = lista();
+  $("#contador").textContent = qtdTotal();
+  $("#total").textContent = brl(valorTotal());
+  $("#d-total").textContent = brl(valorTotal());
+  $("#d-sinal").textContent = brl(valorSinal());
+  $("#g-pe").style.display = L.length ? "grid" : "none";
+  $("#itens").innerHTML = L.length ? L.map(({k,it,p,vr,sab,sub})=>`
+    <div class="item">
+      <img src="${esc(IMG+p.foto)}" alt="">
+      <div><b>${esc(T(p.nome))}</b><small>${esc(T(vr.r))}${sab?" · "+esc(T(sab)):""} · ${brl(vr.preco)}</small>
+        <div class="qtd"><button type="button" data-menos="${esc(k)}" aria-label="${esc(U.dec)}">−</button><span>${it.q}</span><button type="button" data-mais="${esc(k)}" aria-label="${esc(U.inc)}">+</button></div></div>
+      <span class="sub">${brl(sub)}</span>
+    </div>`).join("") : `<div class="vazio"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>${U.cart_empty}</div>`;
+}
+let passoAtual = "sacola", focoGaveta = null, focoModal = null;
+function irPara(p){
+  passoAtual = p;
+  $("#p-sacola").hidden = p!=="sacola"; $("#p-dados").hidden = p!=="dados"; $("#p-pronto").hidden = p!=="pronto";
+  $("#g-titulo").textContent = U["t_"+(p==="sacola"?"sacola":p==="dados"?"dados":"pronto")];
+}
+function abrir(on){
+  const g=$("#gaveta");
+  if(on && !g.classList.contains("on")) focoGaveta = document.activeElement;
+  g.classList.toggle("on",on); $("#veu").classList.toggle("on",on);
+  g.setAttribute("aria-hidden",String(!on));
+  document.body.style.overflow = on ? "hidden" : "";
+  if(on) $("#fechar-sacola").focus();
+  else { if(focoGaveta&&focoGaveta.focus) focoGaveta.focus(); if(passoAtual==="pronto") setTimeout(()=>irPara("sacola"),480); }
+}
+let tt;
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("on"),2200); }
+const ICONE_ADD='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+
+$("#grade").addEventListener("click",e=>{
+  const b=e.target.closest(".add"); if(!b) return;
+  const art=b.closest(".prod"), id=art.dataset.id, p=PRODUTOS.find(x=>x.id===id);
+  const vsel=art.querySelector(".o-var"), ssel=art.querySelector(".o-sab");
+  const v=vsel?vsel.value:p.vars[0].id, s=ssel?+ssel.value:-1, k=`${id}|${v}|${s}`;
+  sacola[k]=sacola[k]||{id,v,s,q:0}; sacola[k].q++; salvar(); renderSacola();
+  b.classList.add("ok"); b.textContent=U.added; setTimeout(()=>{b.classList.remove("ok");b.innerHTML=ICONE_ADD+esc(U.add)},1400);
+  const sb=$("#abrir-sacola"); sb.classList.remove("pulse"); void sb.offsetWidth; sb.classList.add("pulse");
+  toast(fmt(U.toast_added,{n:T(p.nome)}));
+});
+$("#itens").addEventListener("click",e=>{
+  const m=e.target.closest("[data-mais]"), n=e.target.closest("[data-menos]");
+  if(m&&sacola[m.dataset.mais]){ sacola[m.dataset.mais].q++; }
+  if(n&&sacola[n.dataset.menos]){ const k=n.dataset.menos; sacola[k].q--; if(sacola[k].q<=0) delete sacola[k]; }
+  if(m||n){ salvar(); renderSacola(); }
+});
+$("#abrir-sacola").addEventListener("click",()=>abrir(true));
+$("#fechar-sacola").addEventListener("click",()=>abrir(false));
+$("#veu").addEventListener("click",()=>abrir(false));
+function prender(el,e){
+  const f=[...el.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select,textarea')].filter(x=>!x.hidden&&x.offsetParent!==null);
+  if(!f.length) return; const a=f[0], z=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===a){ e.preventDefault(); z.focus(); }
+  else if(!e.shiftKey&&document.activeElement===z){ e.preventDefault(); a.focus(); }
+}
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){ if(!$("#modal-ac").hidden) fecharModal(); else if($("#lightbox").classList.contains("on")) fecharLB(); else abrir(false); return; }
+  if(e.key==="Tab"){
+    if(!$("#modal-ac").hidden) prender($("#modal-ac"),e);
+    else if($("#gaveta").classList.contains("on")) prender($("#gaveta"),e);
+  }
+});
+
+/* ---------- Pix copia e cola (BR Code estático) ---------- */
+const tlv = (id,v) => id + String(v.length).padStart(2,"0") + v;
+function crc16(str){ let c=0xFFFF; for(let i=0;i<str.length;i++){ c^=str.charCodeAt(i)<<8; for(let j=0;j<8;j++) c=(c&0x8000)?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF; } return c.toString(16).toUpperCase().padStart(4,"0"); }
+function pixPayload({chave,nome,cidade,valor,txid}){
+  const mai = tlv("00","br.gov.bcb.pix") + tlv("01",chave);
+  const p = tlv("00","01") + tlv("26",mai) + tlv("52","0000") + tlv("53","986") + tlv("54",valor.toFixed(2)) + tlv("58","BR") + tlv("59",nome.slice(0,25)) + tlv("60",cidade.slice(0,15)) + tlv("62",tlv("05",(txid||"***").slice(0,25))) + "6304";
+  return p + crc16(p);
+}
+
+/* ---------- API: Supabase ou modo demonstração ---------- */
+const erro = code => Object.assign(new Error(U["e_"+code]||U.e_generico),{code});
+const lerDemo = k => { try{ return JSON.parse(localStorage.getItem(k)||"[]")||[]; }catch(_){ return []; } };
+const gravarDemo = (k,v) => { try{ localStorage.setItem(k,JSON.stringify(v)); }catch(_){} };
+async function rpc(fn,args){
+  let r; try{ r = await fetch(`${BACKEND.url}/rest/v1/rpc/${fn}`,{method:"POST",headers:{apikey:BACKEND.key,Authorization:`Bearer ${BACKEND.key}`,"Content-Type":"application/json"},body:JSON.stringify(args)}); }catch(_){ throw erro("rede"); }
+  const j = await r.json().catch(()=>null);
+  if(!r.ok) throw erro(j&&j.message);
+  return j;
+}
+const API = BACKEND.url ? {
+  demo:false,
+  criarPedido: pl => rpc("criar_pedido",{p:pl}),
+  consultar: (codigo,tel) => rpc("consultar_pedido",{p_codigo:codigo,p_telefone:normTel(tel)}),
+  indisponiveis: () => rpc("datas_indisponiveis",{})
+} : {
+  demo:true,
+  async criarPedido(pl){
+    await new Promise(r=>setTimeout(r,450));
+    const a=lerDemo("doce-pedidos"), tel=pl.telefone;
+    if(!pl.itens||!pl.itens.length) throw erro("sem_itens");
+    if(pl.nome.trim().length<2||tel.length<10||tel.length>15||!pl.data_entrega||(pl.tipo_entrega==="entrega"&&(pl.endereco||"").trim().length<8)) throw erro("dados_invalidos");
+    if(pl.data_entrega<minData) throw erro("antecedencia");
+    if((await this.indisponiveis()).includes(pl.data_entrega)) throw erro("data_indisponivel");
+    const hoje0=new Date().toISOString().slice(0,10);
+    if(a.filter(x=>x.telefone===tel&&x.criado_em.slice(0,10)===hoje0).length>=5) throw erro("muitos_pedidos");
+    const total=pl.itens.reduce((s,i)=>s+i.preco*i.qtd,0), sinal=Math.round(total*LOJA.pix.sinal*100)/100;
+    const al="ABCDEFGHJKMNPQRSTUVWXYZ23456789"; let codigo;
+    do{ codigo="DO-"+Array.from({length:5},()=>al[Math.floor(Math.random()*al.length)]).join(""); }while(a.some(x=>x.codigo===codigo));
+    a.push({id:codigo,codigo,criado_em:new Date().toISOString(),nome:pl.nome.trim(),telefone:tel,data_entrega:pl.data_entrega,horario:pl.horario,tipo_entrega:pl.tipo_entrega,endereco:pl.endereco||"",observacoes:pl.observacoes||"",itens:pl.itens,total,sinal,sinal_pago:false,status:"novo",aceita_whatsapp:!!pl.aceita_whatsapp});
+    gravarDemo("doce-pedidos",a);
+    return {codigo,status:"novo",total,sinal};
+  },
+  async consultar(codigo,tel){
+    const x=lerDemo("doce-pedidos").find(o=>o.codigo===String(codigo).trim().toUpperCase()&&o.telefone.slice(-9)===normTel(tel).slice(-9));
+    return x?{codigo:x.codigo,status:x.status,data_entrega:x.data_entrega,horario:x.horario,tipo_entrega:x.tipo_entrega,total:x.total,sinal:x.sinal,sinal_pago:x.sinal_pago,itens:x.itens}:null;
+  },
+  async indisponiveis(){
+    const cont={}; lerDemo("doce-pedidos").filter(o=>o.status!=="cancelado").forEach(o=>cont[o.data_entrega]=(cont[o.data_entrega]||0)+1);
+    const cheias=Object.keys(cont).filter(d=>cont[d]>=LOJA.limitePorDia);
+    return [...new Set([...cheias,...LOJA.datasBloqueadas,...lerDemo("doce-bloqueadas")])];
+  }
+};
+let indisp = [];
+
+/* ---------- checkout ---------- */
+$("#continuar").addEventListener("click",()=>{ irPara("dados"); $("#d-nome").focus(); });
+$("#voltar").addEventListener("click",()=>{ irPara("sacola"); $("#continuar").focus(); });
+$("#g-acompanhar").addEventListener("click",()=>abrirModal());
+$("#d-hora").innerHTML = U.horarios.map(h=>`<option>${esc(h)}</option>`).join("");
+$("#d-data").min = minData;
+$("#d-entrega").addEventListener("change",()=>{ $("#d-end-wrap").hidden = $("#d-entrega").value!=="entrega"; });
+function dataOk(){
+  const v=$("#d-data").value, m=$("#d-data-msg");
+  if(v && v<minData){ m.textContent=U.e_antecedencia; return false; }
+  if(v && indisp.includes(v)){ m.textContent=U.e_data_indisponivel; return false; }
+  m.textContent=""; return true;
+}
+$("#d-data").addEventListener("change",dataOk);
+
+function mensagemWhats(pl){
+  const L = pl.itens.map(i=>`• ${i.qtd}x ${i.nome} (${i.tamanho}${i.sabor?", "+i.sabor:""}) — ${brl(i.preco*i.qtd)}`).join("\n");
+  return `${fmt(U.wa_oi,{nome:pl.nome})}\n\n${L}\n\n${U.wa_total}: ${brl(pl.itens.reduce((s,i)=>s+i.preco*i.qtd,0))}\n${U.wa_para}: ${dataBR(pl.data_entrega)} (${pl.horario})\n${pl.tipo_entrega==="entrega"?U.wa_entrega+": "+pl.endereco:U.wa_retirada}${pl.observacoes?"\n"+U.wa_obs+": "+pl.observacoes:""}`;
+}
+function montarPedido(){
+  const entrega=$("#d-entrega").value==="entrega";
+  return {
+    nome:$("#d-nome").value.trim(), telefone:normTel($("#d-tel").value), data_entrega:$("#d-data").value, horario:$("#d-hora").value,
+    tipo_entrega:entrega?"entrega":"retirada", endereco:entrega?$("#d-end").value.trim():"",
+    observacoes:$("#d-obs").value.trim(), aceita_whatsapp:$("#d-aceita").checked,
+    // o servidor ignora nome/tamanho/preço e usa os do banco; sabor vai sempre em português para a confeiteira
+    itens:lista().map(({it,p,vr,sab})=>({id:p.id,vid:vr.id,nome:p.nome.pt,tamanho:vr.r.pt,sabor:sab?sab.pt:"",qtd:it.q,preco:vr.preco}))
+  };
+}
+$("#p-dados").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const pl=montarPedido(), er=$("#d-erro"), fb=$("#d-fallback"), bt=$("#confirmar");
+  fb.hidden=true; er.textContent="";
+  if(!pl.itens.length){ er.textContent=U.e_sem_itens; return; }
+  if(pl.nome.length<2){ er.textContent=U.v_nome; $("#d-nome").focus(); return; }
+  if(!telValido($("#d-tel").value)){ er.textContent=U.v_tel; $("#d-tel").focus(); return; }
+  if(!pl.data_entrega){ er.textContent=U.v_data; $("#d-data").focus(); return; }
+  if(!dataOk()){ er.textContent=$("#d-data-msg").textContent; return; }
+  if(pl.tipo_entrega==="entrega"&&pl.endereco.length<8){ er.textContent=U.v_end; $("#d-end").focus(); return; }
+  bt.disabled=true; bt.textContent=U.enviando;
+  try{
+    const r = await API.criarPedido(pl);
+    sacola={}; salvar(); renderSacola(); mostrarPronto(r,pl);
+    API.indisponiveis().then(a=>{indisp=a;}).catch(()=>{});
+  }catch(err){
+    er.textContent = err.message;
+    if(err.code==="rede"||!U["e_"+err.code]){ fb.href=wa(mensagemWhats(pl)); fb.hidden=false; }
+    if(err.code==="data_indisponivel"){ API.indisponiveis().then(a=>{indisp=a;dataOk();}).catch(()=>{}); }
+  }finally{ bt.disabled=false; bt.textContent=U.confirmar; }
+});
+let ultimoPedido=null;
+function mostrarPronto(r,pl){
+  ultimoPedido={codigo:r.codigo,tel:"+"+pl.telefone};
+  $("#r-codigo").textContent=r.codigo;
+  $("#r-resumo").innerHTML=`${esc(dataBR(pl.data_entrega))} · ${esc(pl.horario)}<br>${esc(pl.tipo_entrega==="entrega"?U.r_entrega:U.r_retirada)}<br><b>${esc(U.r_total)} ${brl(+r.total)}</b>`;
+  $("#r-pague").textContent=fmt(U.r_pague,{v:brl(+r.sinal)});
+  $("#r-pix").value=pixPayload({chave:LOJA.pix.chave,nome:LOJA.pix.nome,cidade:LOJA.pix.cidade,valor:+r.sinal,txid:r.codigo.replace(/[^A-Za-z0-9]/g,"")});
+  $("#r-comprovante").href=wa(fmt(U.wa_pago,{v:brl(+r.sinal),c:r.codigo}));
+  $("#r-demo").hidden=!API.demo;
+  irPara("pronto");
+  $("#p-dados").reset(); $("#d-hora").selectedIndex=0; $("#d-end-wrap").hidden=false;
+  $("#r-codigo").parentElement.setAttribute("tabindex","-1"); $("#r-codigo").parentElement.focus();
+}
+$("#r-copiar").addEventListener("click",async()=>{
+  const t=$("#r-pix"); try{ await navigator.clipboard.writeText(t.value); }catch(_){ t.select(); document.execCommand("copy"); }
+  toast(U.r_copiado);
+});
+$("#r-acompanhar").addEventListener("click",()=>abrirModal(ultimoPedido));
+
+/* ---------- acompanhar pedido ---------- */
+const ETAPAS=["novo","confirmado","em_producao","pronto","entregue"];
+function abrirModal(pre){
+  if($("#modal-ac").hidden) focoModal=document.activeElement;
+  $("#modal-ac").hidden=false; $("#ac-res").hidden=true; $("#ac-erro").textContent="";
+  if(pre){ $("#ac-cod").value=pre.codigo; $("#ac-tel").value=pre.tel; $("#ac-form").requestSubmit(); } else $("#ac-cod").focus();
+}
+function fecharModal(){ $("#modal-ac").hidden=true; if(focoModal&&focoModal.focus&&document.contains(focoModal)) focoModal.focus(); }
+$("#ac-x").addEventListener("click",fecharModal);
+$("#modal-ac").addEventListener("click",e=>{ if(e.target.id==="modal-ac") fecharModal(); });
+$("#nav-acompanhar").addEventListener("click",e=>{e.preventDefault();abrirModal();});
+$("#foot-acompanhar").addEventListener("click",e=>{e.preventDefault();abrirModal();});
+$("#ac-form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const cod=$("#ac-cod").value.trim().toUpperCase(), tel=$("#ac-tel").value, er=$("#ac-erro"), res=$("#ac-res");
+  res.hidden=true; er.textContent="";
+  if(cod.length<4||so(tel).length<8){ er.textContent=U.ac_vazio; return; }
+  try{
+    const r=await API.consultar(cod,tel);
+    if(!r){ er.textContent=U.ac_nao; return; }
+    const idx=ETAPAS.indexOf(r.status);
+    res.innerHTML = (r.status==="cancelado"?`<div class="cancelado">${esc(U.st_cancelado)}</div>`:`<ol class="linha">${ETAPAS.map((x,i)=>`<li class="${i<=idx?"ok":""} ${i===idx?"atual":""}"${i===idx?' aria-current="step"':""}>${esc(U["st_"+x])}</li>`).join("")}</ol>`)
+      + `<p style="margin:0"><b>${esc(r.codigo)}</b> · ${esc(dataBR(r.data_entrega))} · ${esc(r.horario||"")}<br>${esc(U.r_total)} ${brl(+r.total)} · ${esc(U.ac_sinal)} ${brl(+r.sinal)}: <b>${esc(r.sinal_pago?U.ac_pago:U.ac_pend)}</b></p>`;
+    res.hidden=false;
+  }catch(err){ er.textContent=err.message; }
+});
+function iniciarCheckout(){
+  document.querySelectorAll("[data-pct]").forEach(el=>{ el.textContent=fmt(el.dataset.pct); });
+  $("#g-dica").textContent=fmt(U.dica); $("#d-sinal-l").textContent=fmt(U.sinal_label);
+  API.indisponiveis().then(a=>{indisp=a;}).catch(()=>{});
+  const q=new URLSearchParams(location.search).get("pedido"); if(q){ abrirModal(); $("#ac-cod").value=q.toUpperCase(); $("#ac-tel").focus(); }
+}
+
+/* calculadora de festa */
+const TIPOS = ["Birthday","Wedding","Baby shower","Corporate","Other"];
+let tipo = TIPOS[0];
+const renderTipos = () => $("#tipos").innerHTML = TIPOS.map(t=>`<button type="button" aria-pressed="${t===tipo}">${t}</button>`).join("");
+$("#tipos").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tipo=b.textContent;renderTipos();});
+function calcular(){
+  const c=+$("#convidados").value;
+  $("#conv-out").textContent=c;
+  const kg=Math.max(1,Math.ceil(c*0.1*2)/2);
+  $("#r-bolo").textContent=(kg%1?kg.toString().replace(".",","):kg)+" kg";
+  $("#r-doces").textContent=Math.ceil(c*5/10)*10;
+  $("#r-andares").textContent=c<=30?1:c<=80?2:c<=140?3:4;
+}
+$("#convidados").addEventListener("input",calcular);
+$("#f-data").min = minData;
+$("#calc").addEventListener("submit",e=>{
+  e.preventDefault();
+  const msg=`Hi! I'd like a quote for a party:\n\nEvent: ${tipo}\nGuests: ${$("#convidados").value}\nWebsite suggestion: ${$("#r-bolo").textContent} of cake (${$("#r-andares").textContent} tier(s)) and ${$("#r-doces").textContent} sweets\nFlavor: ${$("#f-sabor").value}` + ($("#f-data").value?`\nDate: ${dataBR($("#f-data").value)}`:"");
+  abrirLink(wa(msg));
+});
+
+/* galeria + lightbox */
+$("#mosaico").innerHTML = GALERIA.map((g,i)=>`<button type="button" class="g${i+1}" data-i="${i}" aria-label="Enlarge photo: ${esc(g[1])}"><img src="${esc(g[0])}" alt="${esc(g[1])}" loading="lazy"></button>`).join("");
+const lb=$("#lightbox");
+function fecharLB(){ lb.classList.remove("on"); }
+$("#mosaico").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const g=GALERIA[+b.dataset.i];$("#lb-img").src=g[0];$("#lb-img").alt=g[1];$("#lb-cap").textContent=g[1];lb.classList.add("on");$("#lb-x").focus();});
+$("#lb-x").addEventListener("click",fecharLB);
+lb.addEventListener("click",e=>{ if(e.target===lb) fecharLB(); });
+
+/* FAQ */
+$("#faq").innerHTML = FAQ.map((f,i)=>`<details ${i===0?"open":""}><summary>${esc(f[0])}</summary><p>${esc(fmt(f[1]))}</p></details>`).join("");
+
+/* links e textos */
+const geral = wa(U.wa_geral);
+$("#wa-final").href = geral; $("#wa-flut").href = geral;
+$("#l-insta").href = LOJA.instagram; $("#l-face").href = LOJA.facebook;
+$("#i-horario").textContent = LOJA.horario; $("#i-endereco").textContent = LOJA.endereco;
+$("#ano").textContent = hoje.getFullYear();
+
+/* cabeçalho ao rolar */
+const topo=$("#topo");
+addEventListener("scroll",()=>topo.classList.toggle("scrolled",scrollY>20),{passive:true});
+
+/* animações ao aparecer + contadores */
+const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function conta(el){
+  const alvo=+el.dataset.conta, suf=el.dataset.suf||"";
+  if(reduz){ el.textContent=alvo+suf; return; }
+  const t0=performance.now(), dur=1400;
+  const passo=t=>{ const k=Math.min(1,(t-t0)/dur); el.textContent=Math.round(alvo*(1-Math.pow(1-k,3)))+suf; if(k<1) requestAnimationFrame(passo); };
+  requestAnimationFrame(passo);
+}
+const obs = new IntersectionObserver(es=>es.forEach(en=>{
+  if(!en.isIntersecting) return;
+  en.target.classList.add("on");
+  en.target.querySelectorAll("[data-conta]").forEach(conta);
+  obs.unobserve(en.target);
+}),{threshold:.15});
+document.querySelectorAll(".reveal").forEach(el=>obs.observe(el));
+
+renderFiltros(); renderGrade(); renderSacola(); renderTipos(); calcular(); iniciarCheckout();
+}
+</script>
+<style id="i18n-sw-css">.i18n-sw{position:fixed;left:16px;bottom:16px;z-index:60;display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(20,20,20,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.25);font:600 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;letter-spacing:.06em}.i18n-sw a{color:#e9e6e1;text-decoration:none;padding:8px 10px;border-radius:999px;min-width:36px;text-align:center}.i18n-sw a:hover{background:rgba(255,255,255,.12)}.i18n-sw a[aria-current=true]{background:#fff;color:#111}.i18n-sw a:focus-visible{outline:2px solid #fff;outline-offset:2px}</style><nav class="i18n-sw" aria-label="Language"><a href="../" hreflang="pt" lang="pt" aria-current="false">PT</a><a href="./" hreflang="en" lang="en" aria-current="true">EN</a><a href="../es/" hreflang="es" lang="es" aria-current="false">ES</a></nav>
+</body>
+</html>

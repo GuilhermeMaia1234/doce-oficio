@@ -1,0 +1,25 @@
+{
+ "name": "Doce Ofício Confeitaria",
+ "short_name": "Doce Ofício",
+ "description": "Bolos, tortas e doces artesanais por encomenda.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#fbf3ea",
+ "theme_color": "#b81e48",
+ "lang": "pt-BR",
+ "icons": [
+  {
+   "src": "imagens/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "imagens/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

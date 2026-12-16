@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Painel de pedidos · Doce Ofício</title>
+<style>
+:root{--rasp:#b81e48;--rasp-d:#8d1235;--cocoa:#2a1115;--cream:#fbf3ea;--card:#fff;--ink:#2a1115;--soft:#6e5458;--line:#efdccd;--pist:#a6c46b;--blush:#f8d9de}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{margin:0;line-height:1.1}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+header{background:var(--cocoa);color:#fff;padding:16px 0}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header h1{font-size:22px}header h1 i{color:#f4a3b5;font-weight:500}
+button,.btn{font:700 14px system-ui,sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--rasp);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:hover,.btn:hover{background:var(--rasp-d)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.btn.line:hover{background:var(--blush)}
+.btn.wa{background:#1fa855}.btn.wa:hover{background:#17863f}
+.btn.bad{background:transparent;color:#a3271a;box-shadow:inset 0 0 0 1.5px #e9b9b3}.btn.bad:hover{background:#fdecea}
+input,select{font:16px system-ui,sans-serif;min-height:42px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.demo{background:var(--blush);padding:10px 0;font-size:14px}
+.login{max-width:380px;margin:60px auto;background:var(--card);border-radius:24px;padding:28px;display:grid;gap:14px;box-shadow:0 20px 50px #2a111518}
+.login label{display:grid;gap:6px;font-size:13px;font-weight:700}
+.erro{color:#c0392b;font-size:14px;margin:0;min-height:1em}
+.barra{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 14px;align-items:center}
+.aba{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.aba[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.aba b{margin-left:6px;background:var(--rasp);color:#fff;border-radius:10px;padding:1px 7px;font-size:12px}
+.lista{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.ped{background:var(--card);border-radius:20px;padding:18px;display:grid;gap:10px;align-content:start;border:1.5px solid var(--line)}
+.ped.hoje{border-color:var(--rasp)}
+.ped .topo{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.cod{font:800 20px system-ui;color:var(--rasp)}
+.tag{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--blush);color:var(--rasp-d)}
+.tag.ok{background:#e3f0cf;color:#2d4a10}
+.ped ul{margin:0;padding-left:18px;color:var(--soft);font-size:14px}
+.ped .meta{font-size:14px;color:var(--soft)}
+.ped .meta b{color:var(--ink)}
+.obs{background:#fff8e6;border-radius:10px;padding:8px 10px;font-size:14px}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.vazio{grid-column:1/-1;text-align:center;color:var(--soft);padding:50px 10px}
+section.bloq{margin:40px 0 60px;background:var(--card);border-radius:20px;padding:20px;border:1.5px solid var(--line)}
+section.bloq h2{font-size:20px;margin-bottom:6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{display:inline-flex;gap:8px;align-items:center;background:var(--blush);border-radius:999px;padding:4px 6px 4px 12px;font-size:14px}
+.chip button{min-height:26px;width:26px;padding:0;background:#fff;color:var(--rasp)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Doce <i>Ofício</i> · Pedidos</h1><div><button class="btn line" id="atualizar" type="button" style="color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff55" hidden>Atualizar</button> <button class="btn line" id="sair" type="button" style="color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff55" hidden>Sair</button></div></div></header>
+<div class="demo" id="demo" hidden><div class="wrap">Modo demonstração: os pedidos vêm do mesmo navegador em que foram feitos no site. Para usar de verdade, preencha a configuração do Supabase (veja o LEIA-ME).</div></div>
+
+<form class="login" id="login" hidden>
+  <h2>Entrar no painel</h2>
+  <label>E-mail<input id="l-email" type="email" autocomplete="username" required></label>
+  <label>Senha<input id="l-senha" type="password" autocomplete="current-password" required></label>
+  <p class="erro" id="l-erro" role="alert"></p>
+  <button type="submit">Entrar</button>
+</form>
+
+<main class="wrap" id="app" hidden>
+  <div class="barra" id="abas" role="group" aria-label="Filtrar por status"></div>
+  <div class="barra">
+    <label style="font-size:14px;font-weight:700">Entrega a partir de <input type="date" id="f-de"></label>
+    <button type="button" class="btn line" id="f-hoje">Hoje</button>
+    <button type="button" class="btn line" id="f-todos">Todas as datas</button>
+  </div>
+  <div class="lista" id="lista"></div>
+
+  <section class="bloq">
+    <h2>Datas fechadas</h2>
+    <p style="margin:0;color:var(--soft);font-size:14px">Dias em que você não aceita encomendas (feriado, folga, agenda cheia). O site bloqueia essas datas na hora do pedido.</p>
+    <form id="b-form" class="barra" style="margin-bottom:0"><input type="date" id="b-data" required><input id="b-motivo" placeholder="Motivo (opcional)"><button type="submit">Fechar data</button></form>
+    <div class="chips" id="b-lista"></div>
+  </section>
+</main>
+
+<script>
+/* ===== CONFIGURAÇÃO — use os mesmos valores do site ===== */
+const BACKEND = { url:"", key:"" };
+const LOJA = { limitePorDia: 6 };
+/* ======================================================= */
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const brl = n => Number(n).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const dataBR = v => v ? v.split("-").reverse().join("/") : "";
+const hojeISO = () => { const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
+const DEMO = !BACKEND.url;
+const STATUS = [["novo","Novos"],["confirmado","Confirmados"],["em_producao","Em produção"],["pronto","Prontos"],["entregue","Entregues"],["cancelado","Cancelados"]];
+const PROXIMO = {novo:["confirmado","Confirmar pedido"],confirmado:["em_producao","Iniciar produção"],em_producao:["pronto","Marcar pronto"],pronto:["entregue","Marcar entregue"]};
+
+let pedidos=[], bloqueadas=[], filtro="novo", de=hojeISO(), sessao=null, timer;
+
+/* ---------- camada de dados ---------- */
+const lerDemo = k => { try{ return JSON.parse(localStorage.getItem(k)||"[]")||[]; }catch(_){ return []; } };
+const gravarDemo = (k,v) => localStorage.setItem(k,JSON.stringify(v));
+
+function carregarSessao(){ try{ sessao=JSON.parse(sessionStorage.getItem("doce-sessao")||"null"); }catch(_){ sessao=null; } }
+function guardarSessao(s){ sessao=s; sessionStorage.setItem("doce-sessao",JSON.stringify(s)); }
+async function entrar(email,senha){
+  const r=await fetch(`${BACKEND.url}/auth/v1/token?grant_type=password`,{method:"POST",headers:{apikey:BACKEND.key,"Content-Type":"application/json"},body:JSON.stringify({email,password:senha})});
+  const j=await r.json(); if(!r.ok) throw new Error("E-mail ou senha incorretos.");
+  guardarSessao({token:j.access_token,refresh:j.refresh_token});
+}
+async function renovar(){
+  if(!sessao||!sessao.refresh) return false;
+  const r=await fetch(`${BACKEND.url}/auth/v1/token?grant_type=refresh_token`,{method:"POST",headers:{apikey:BACKEND.key,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:sessao.refresh})});
+  if(!r.ok) return false; const j=await r.json(); guardarSessao({token:j.access_token,refresh:j.refresh_token}); return true;
+}
+async function rest(path,opt={},tentou){
+  const r=await fetch(`${BACKEND.url}/rest/v1/${path}`,{...opt,headers:{apikey:BACKEND.key,Authorization:"Bearer "+(sessao&&sessao.token),"Content-Type":"application/json",Prefer:"return=representation",...(opt.headers||{})}});
+  if(r.status===401&&!tentou&&await renovar()) return rest(path,opt,true);
+  if(r.status===401){ sair(); throw new Error("Sessão expirada."); }
+  if(!r.ok) throw new Error("Erro ao falar com o servidor.");
+  return r.status===204?null:r.json();
+}
+const dados = {
+  async pedidos(){ return DEMO ? lerDemo("doce-pedidos") : rest("pedidos?select=*&order=data_entrega.asc,criado_em.asc"); },
+  async atualizar(p,campos){
+    if(DEMO){ const a=lerDemo("doce-pedidos"), x=a.find(o=>o.id===p.id); Object.assign(x,campos); gravarDemo("doce-pedidos",a); return; }
+    await rest(`pedidos?id=eq.${encodeURIComponent(p.id)}`,{method:"PATCH",body:JSON.stringify(campos)});
+  },
+  async bloqueadas(){ return DEMO ? lerDemo("doce-bloqueadas").map(d=>({data:d,motivo:""})) : rest("datas_bloqueadas?select=*&order=data.asc"); },
+  async fechar(data,motivo){
+    if(DEMO){ const a=lerDemo("doce-bloqueadas"); if(!a.includes(data)) a.push(data); gravarDemo("doce-bloqueadas",a); return; }
+    await rest("datas_bloqueadas",{method:"POST",body:JSON.stringify({data,motivo}),headers:{Prefer:"resolution=merge-duplicates,return=minimal"}});
+  },
+  async abrir(data){
+    if(DEMO){ gravarDemo("doce-bloqueadas",lerDemo("doce-bloqueadas").filter(d=>d!==data)); return; }
+    await rest(`datas_bloqueadas?data=eq.${encodeURIComponent(data)}`,{method:"DELETE"});
+  }
+};
+
+/* ---------- mensagens para o cliente ---------- */
+function link(p){ return new URL("../?pedido="+encodeURIComponent(p.codigo),location.href).href; }
+function textoWhats(p){
+  const m={
+    novo:`Olá, ${p.nome}! Recebemos o pedido ${p.codigo}. Falta o sinal de ${brl(p.sinal)} por Pix para reservar a data. Acompanhe aqui: ${link(p)}`,
+    confirmado:`Olá, ${p.nome}! Seu pedido ${p.codigo} está confirmado para ${dataBR(p.data_entrega)} (${p.horario}). Acompanhe aqui: ${link(p)}`,
+    em_producao:`Oi, ${p.nome}! Seu pedido ${p.codigo} entrou em produção.`,
+    pronto:`${p.nome}, seu pedido ${p.codigo} está pronto! ${p.tipo_entrega==="entrega"?"Ele sai para entrega no horário combinado.":"Você já pode retirar no ateliê."}`,
+    entregue:`Obrigada pelo pedido ${p.codigo}, ${p.nome}! Conta pra gente o que achou.`,
+    cancelado:`Olá, ${p.nome}. O pedido ${p.codigo} foi cancelado. Se tiver dúvidas, é só responder por aqui.`
+  };
+  return `https://wa.me/${String(p.telefone).replace(/\D/g,"")}?text=${encodeURIComponent(m[p.status]||m.novo)}`;
+}
+
+/* ---------- tela ---------- */
+function visiveis(){ return pedidos.filter(p=>p.status===filtro && (!de || p.data_entrega>=de)); }
+function renderAbas(){
+  $("#abas").innerHTML=STATUS.map(([s,n])=>`<button type="button" class="aba" data-s="${s}" aria-pressed="${s===filtro}">${n}<b>${pedidos.filter(p=>p.status===s&&(!de||p.data_entrega>=de)).length}</b></button>`).join("");
+}
+function renderLista(){
+  const L=visiveis();
+  $("#lista").innerHTML=L.length?L.map(p=>{
+    const prox=PROXIMO[p.status], hoje=p.data_entrega===hojeISO();
+    return `<article class="ped ${hoje?"hoje":""}">
+      <div class="topo"><span class="cod">${esc(p.codigo)}</span><span class="tag ${p.sinal_pago?"ok":""}">${p.sinal_pago?"Sinal pago":"Sinal pendente"}</span></div>
+      <div class="meta"><b>${esc(p.nome)}</b> · ${esc(p.telefone)}<br><b>${esc(dataBR(p.data_entrega))}</b>${hoje?" (hoje)":""} · ${esc(p.horario||"")}<br>${p.tipo_entrega==="entrega"?"Entrega: "+esc(p.endereco):"Retirada no ateliê"}</div>
+      <ul>${(p.itens||[]).map(i=>`<li>${esc(i.qtd)}x ${esc(i.nome)} (${esc(i.tamanho)}${i.sabor?", "+esc(i.sabor):""})</li>`).join("")}</ul>
+      ${p.observacoes?`<div class="obs">${esc(p.observacoes)}</div>`:""}
+      <div class="meta">Total <b>${brl(p.total)}</b> · Sinal <b>${brl(p.sinal)}</b></div>
+      <div class="acoes">
+        ${prox?`<button type="button" data-a="status" data-id="${esc(p.id)}" data-v="${prox[0]}">${prox[1]}</button>`:""}
+        <button type="button" class="btn line" data-a="sinal" data-id="${esc(p.id)}">${p.sinal_pago?"Desfazer sinal":"Sinal pago"}</button>
+        <a class="btn wa" target="_blank" rel="noopener" href="${esc(textoWhats(p))}">Avisar no WhatsApp</a>
+        ${p.status!=="cancelado"&&p.status!=="entregue"?`<button type="button" class="btn bad" data-a="status" data-id="${esc(p.id)}" data-v="cancelado">Cancelar</button>`:""}
+      </div>
+    </article>`;}).join(""):`<div class="vazio">Nenhum pedido aqui.</div>`;
+}
+function renderBloq(){
+  $("#b-lista").innerHTML=bloqueadas.length?bloqueadas.map(b=>`<span class="chip">${esc(dataBR(b.data))}${b.motivo?" · "+esc(b.motivo):""}<button type="button" data-abrir="${esc(b.data)}" aria-label="Reabrir ${esc(dataBR(b.data))}">×</button></span>`).join(""):`<span style="color:var(--soft);font-size:14px">Nenhuma data fechada.</span>`;
+}
+const render = () => { renderAbas(); renderLista(); renderBloq(); };
+async function carregar(){
+  try{ [pedidos,bloqueadas]=await Promise.all([dados.pedidos(),dados.bloqueadas()]); render(); }catch(e){ if(sessao||DEMO) $("#lista").innerHTML=`<div class="vazio">${esc(e.message)}</div>`; }
+}
+function mostrarApp(){
+  $("#login").hidden=true; $("#app").hidden=false; $("#atualizar").hidden=false; $("#sair").hidden=DEMO;
+  $("#f-de").value=de; carregar(); clearInterval(timer); timer=setInterval(carregar,20000);
+}
+function sair(){ sessionStorage.removeItem("doce-sessao"); sessao=null; clearInterval(timer); $("#app").hidden=true; $("#login").hidden=false; $("#sair").hidden=true; $("#atualizar").hidden=true; }
+
+/* ---------- eventos ---------- */
+$("#abas").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; filtro=b.dataset.s; render(); });
+$("#lista").addEventListener("click",async e=>{
+  const b=e.target.closest("button[data-a]"); if(!b) return;
+  const p=pedidos.find(x=>String(x.id)===b.dataset.id); if(!p) return;
+  if(b.dataset.v==="cancelado" && !confirm(`Cancelar o pedido ${p.codigo}?`)) return;
+  b.disabled=true;
+  try{
+    if(b.dataset.a==="status") await dados.atualizar(p,{status:b.dataset.v});
+    if(b.dataset.a==="sinal") await dados.atualizar(p,{sinal_pago:!p.sinal_pago});
+    await carregar();
+  }catch(err){ alert(err.message); b.disabled=false; }
+});
+$("#f-de").addEventListener("change",e=>{ de=e.target.value; render(); });
+$("#f-hoje").addEventListener("click",()=>{ de=hojeISO(); $("#f-de").value=de; render(); });
+$("#f-todos").addEventListener("click",()=>{ de=""; $("#f-de").value=""; render(); });
+$("#atualizar").addEventListener("click",carregar);
+$("#sair").addEventListener("click",sair);
+$("#b-form").addEventListener("submit",async e=>{ e.preventDefault(); try{ await dados.fechar($("#b-data").value,$("#b-motivo").value.trim()); $("#b-form").reset(); await carregar(); }catch(err){ alert(err.message); } });
+$("#b-lista").addEventListener("click",async e=>{ const b=e.target.closest("[data-abrir]"); if(!b) return; try{ await dados.abrir(b.dataset.abrir); await carregar(); }catch(err){ alert(err.message); } });
+$("#login").addEventListener("submit",async e=>{
+  e.preventDefault(); $("#l-erro").textContent="";
+  try{ await entrar($("#l-email").value.trim(),$("#l-senha").value); $("#l-senha").value=""; mostrarApp(); }catch(err){ $("#l-erro").textContent=err.message; }
+});
+
+/* ---------- início ---------- */
+$("#demo").hidden=!DEMO;
+carregarSessao();
+if(DEMO||sessao) mostrarApp(); else $("#login").hidden=false;
+</script>
+</body>
+</html>
