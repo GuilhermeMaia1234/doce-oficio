@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Doce Ofício Bakery</title>
+<meta name="claude:search" content="Site de uma confeitaria artesanal fictícia, feito como projeto conceito de portfólio. Tem cardápio com fotos e uma sacola que monta o pedido com total e envia pelo WhatsApp, calculadora de bolo por número de convidados, galeria com zoom e perguntas frequentes. Visual editorial em framboesa, cacau e baunilha com animações suaves.">
+<meta name="description" content="Doce Ofício: handmade cakes, tarts and sweets made to order. Build your order and send it on WhatsApp.">
+<meta name="theme-color" content="#b81e48">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--rasp:#b81e48;--rasp-d:#8d1235;--cocoa:#2a1115;--cream:light-dark(#fbf3ea,#1d0d10);--card:light-dark(#fff,#2b1519);--ink:light-dark(#2a1115,#f8ece4);--soft:light-dark(#6e5458,#cdb7b3);--line:light-dark(#efdccd,#3d2328);--pist:#a6c46b;--blush:light-dark(#f8d9de,#3a1a22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;overflow-x:clip}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.02;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(36px,5.4vw,64px)}h2 em,h1 em{font-style:italic;font-weight:500;color:var(--rasp)}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+section{padding:110px 0}
+.lead{color:var(--soft);font-size:18px;max-width:56ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;background:var(--rasp);color:#fff;font:700 16px "DM Sans",sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .25s,background .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);background:var(--rasp-d);box-shadow:0 14px 30px #b81e4840}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.btn.line:hover{background:var(--ink);color:var(--cream)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--pist);outline-offset:3px}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}.reveal.on{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ============ Barra de aviso + Cabeçalho ============ -->
+<style>
+.aviso-topo{background:var(--cocoa);color:#f3dfd6;font-size:14px;text-align:center;padding:9px 16px}
+.aviso-topo b{color:#fff}
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--cream) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.scrolled{border-color:var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:900 24px Fraunces,serif;letter-spacing:-.02em}
+.logo i{font-style:italic;font-weight:500;color:var(--rasp)}
+header nav{display:flex;gap:30px}
+header nav a{color:var(--ink);text-decoration:none;font-weight:500;position:relative}
+header nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--rasp);transform:scaleX(0);transition:transform .3s;transform-origin:left}
+header nav a:hover::after{transform:scaleX(1)}
+.sacola-btn{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;border:0;background:var(--ink);color:var(--cream);font:700 15px "DM Sans",sans-serif;cursor:pointer}
+.sacola-btn .n{min-width:22px;height:22px;border-radius:11px;background:var(--rasp);color:#fff;font-size:12px;display:grid;place-items:center;padding:0 6px}
+.sacola-btn.pulse{animation:pulse .5s}
+@keyframes pulse{50%{transform:scale(1.1)}}
+@media(max-width:880px){header nav{display:none}}
+</style>
+<div class="aviso-topo">Orders with <b>48h notice</b> · Delivery across the city · Pickup at the studio</div>
+<header id="topo">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Doce Ofício, home">
+      <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#b81e48"/><path d="M11 25h18v4a2 2 0 0 1-2 2H13a2 2 0 0 1-2-2Z" fill="#fbf3ea"/><path d="M13 25c0-5 3-9 7-9s7 4 7 9" fill="#f8d9de"/><circle cx="20" cy="13" r="3" fill="#fbf3ea"/></svg>
+      <span>Doce <i>Ofício</i></span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#cardapio">Menu</a>
+      <a href="#festas">Parties</a>
+      <a href="#historia">Our story</a>
+      <a href="#galeria">Gallery</a>
+      <a href="#duvidas">FAQ</a>
+    </nav>
+    <button class="sacola-btn" id="abrir-sacola" type="button" aria-label="Open bag">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      Bag <span class="n" id="contador">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ Hero ============ -->
+<style>
+.hero{padding:56px 0 90px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.hero h1{font-size:clamp(50px,7.6vw,104px);font-weight:900}
+.hero h1 em{display:inline-block}
+.hero p{font-size:19px;color:var(--soft);max-width:44ch;margin:26px 0 34px}
+.ctas{display:flex;flex-wrap:wrap;gap:14px}
+.selos{display:flex;flex-wrap:wrap;gap:26px;margin-top:44px}
+.selos div{display:flex;align-items:center;gap:10px;font-weight:500;font-size:15px}
+.selos svg{flex:none}
+.colagem{position:relative;aspect-ratio:1/1.02;overflow:visible}
+.colagem .principal{position:absolute;inset:0 8% 6% 0;border-radius:200px 200px 32px 32px;overflow:hidden;box-shadow:0 40px 80px #2a111540}
+.colagem .principal img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.colagem.on .principal img{transform:scale(1)}
+.bolha{position:absolute;border-radius:50%;overflow:hidden;border:6px solid var(--cream);box-shadow:0 20px 40px #2a111533;animation:flutua 6s ease-in-out infinite}
+.bolha img{width:100%;height:100%;object-fit:cover}
+.b1{width:34%;aspect-ratio:1;right:0;bottom:2%}
+.b2{width:24%;aspect-ratio:1;left:-6%;top:40%;animation-delay:-3s}
+@keyframes flutua{50%{transform:translateY(-14px)}}
+.giro{position:absolute;right:2%;top:2%;width:132px;height:132px;animation:gira 18s linear infinite}
+.giro text{font:700 11.5px "DM Sans",sans-serif;letter-spacing:.28em;fill:var(--ink)}
+@keyframes gira{to{transform:rotate(360deg)}}
+.giro-centro{position:absolute;right:calc(2% + 46px);top:calc(2% + 46px);width:40px;height:40px;border-radius:50%;background:var(--rasp);display:grid;place-items:center}
+@media(max-width:900px){.b2{left:0}.hero .wrap{grid-template-columns:1fr;gap:40px}.colagem{max-width:520px;margin:0 auto;width:100%}.giro{width:100px;height:100px}.giro-centro{right:calc(2% + 30px);top:calc(2% + 30px)}}
+</style>
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <h1 class="reveal">Sweets that become <em>memories.</em></h1>
+      <p class="reveal d1">Cakes, pies and bite-sized sweets made by hand with real butter, fresh fruit and fine chocolate. Pick your treats, fill your bag and send the order in one tap.</p>
+      <div class="ctas reveal d2">
+        <a class="btn" href="#cardapio">See the menu
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn line" href="#festas">Order for a party</a>
+      </div>
+      <div class="selos reveal d3">
+        <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b81e48" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"/></svg>Handmade</div>
+        <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b81e48" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Baked the same day</div>
+        <div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b81e48" stroke-width="2" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>City delivery</div>
+      </div>
+    </div>
+    <div class="colagem reveal" id="colagem">
+      <div class="principal"><img src="../imagens/capa.jpg" alt="White naked cake decorated with fresh strawberries and chamomile flowers" width="1400" height="933" fetchpriority="high"></div>
+      <div class="bolha b1"><img src="../imagens/cupcakes.jpg" alt="Cupcakes with pink frosting and colorful sprinkles" loading="lazy"></div>
+      <div class="bolha b2"><img src="../imagens/brigadeiros.jpg" alt="Brigadeiros with chocolate sprinkles" loading="lazy"></div>
+      <svg class="giro" viewBox="0 0 132 132" aria-hidden="true"><defs><path id="circ" d="M66 66m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/></defs><circle cx="66" cy="66" r="64" fill="var(--cream)"/><text><textPath href="#circ">HANDMADE • HOUSE RECIPES • </textPath></text></svg>
+      <span class="giro-centro" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6Z"/></svg></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Faixa animada ============ -->
+<style>
+.faixa{background:var(--rasp);color:#fff;overflow:hidden;padding:20px 0;transform:rotate(-1.2deg) scaleX(1.03)}
+.faixa .trilho{display:flex;width:max-content;animation:corre 32s linear infinite}
+.faixa span{font:italic 500 clamp(24px,3vw,36px) Fraunces,serif;padding:0 26px;white-space:nowrap;display:flex;align-items:center;gap:52px}
+.faixa span::after{content:"";width:12px;height:12px;background:var(--pist);border-radius:50%}
+@keyframes corre{to{transform:translateX(-50%)}}
+</style>
+<div class="faixa" aria-hidden="true"><div class="trilho" id="trilho"></div></div>
+
+<!-- ============ Cardápio ============ -->
+<style>
+.topo-sec{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:46px}
+.filtros{display:flex;gap:8px;flex-wrap:wrap}
+.filtros button{min-height:46px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 15px "DM Sans",sans-serif;cursor:pointer;transition:all .25s}
+.filtros button:hover{border-color:var(--ink)}
+.filtros button[aria-pressed=true]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.prod{background:var(--card);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.prod:hover{transform:translateY(-8px);box-shadow:0 30px 60px #2a111522}
+.prod .foto{position:relative;aspect-ratio:5/4;overflow:hidden}
+.prod .foto img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.prod:hover .foto img{transform:scale(1.07)}
+.selo{position:absolute;top:14px;left:14px;background:var(--pist);color:#1f3310;font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px}
+.prod .corpo{padding:24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.prod h3{font-size:25px}
+.prod p{margin:0;color:var(--soft);font-size:15px}
+.prod .pe{margin-top:auto;padding-top:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.preco{font:700 26px Fraunces,serif;color:var(--rasp)}
+.preco small{font:500 13px "DM Sans",sans-serif;color:var(--soft)}
+.add{min-height:46px;padding:0 20px;border-radius:999px;border:0;background:var(--ink);color:var(--cream);font:700 15px "DM Sans",sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .25s,transform .2s}
+.add:hover{background:var(--rasp);color:#fff}
+.add.ok{background:var(--pist);color:#1f3310}
+.prod.destaque{grid-column:span 2;flex-direction:row}
+.prod.destaque .foto{aspect-ratio:auto;flex:1.15}
+.prod.destaque .corpo{flex:1;padding:40px;justify-content:center}
+.prod.destaque h3{font-size:clamp(30px,3.4vw,42px)}
+.prod.destaque p{font-size:17px}
+.prod.destaque .pe{margin-top:22px}
+.nota{font-size:13px;color:var(--soft);margin-top:24px}
+@media(max-width:980px){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.grade{grid-template-columns:1fr}.prod.destaque{grid-column:auto;flex-direction:column}.prod.destaque .foto{aspect-ratio:5/4}.prod.destaque .corpo{padding:24px}}
+</style>
+<section id="cardapio">
+  <div class="wrap">
+    <div class="topo-sec">
+      <div class="reveal">
+        <h2>O <em>menu</em></h2>
+        <p class="lead">Add whatever you like to the bag. At the end, the full order, with quantities and total, goes straight to our WhatsApp.</p>
+      </div>
+      <div class="filtros reveal d1" id="filtros" role="group" aria-label="Filter menu"></div>
+    </div>
+    <div class="grade" id="grade"></div>
+    <p class="nota">Products and prices are illustrative for this concept project.</p>
+  </div>
+</section>
+
+<!-- ============ Festas: calculadora ============ -->
+<style>
+.festas{background:var(--cocoa);color:#f8ece4;position:relative;overflow:hidden}
+.festas::before{content:"";position:absolute;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,#b81e4855,transparent 70%);right:-200px;top:-200px}
+.festas .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center;position:relative}
+.festas h2 em{color:#f4a3b5}
+.festas .lead{color:#d7c2bc}
+.calc{background:#fbf3ea;color:#2a1115;border-radius:32px;padding:36px;display:grid;gap:20px;box-shadow:0 40px 80px #0006}
+.calc label{display:grid;gap:8px;font-weight:700;font-size:14px}
+.calc select,.calc input[type=date],.calc input[type=text]{font:16px "DM Sans",sans-serif;min-height:50px;padding:0 14px;border-radius:14px;border:1.5px solid #e8d3c3;background:#fff;color:#2a1115;width:100%}
+.tipos{display:flex;flex-wrap:wrap;gap:8px}
+.tipos button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #e8d3c3;background:#fff;color:#2a1115;font:700 14px "DM Sans",sans-serif;cursor:pointer}
+.tipos button[aria-pressed=true]{background:#b81e48;border-color:#b81e48;color:#fff}
+.conv{display:flex;justify-content:space-between;align-items:baseline}
+.conv output{font:900 40px Fraunces,serif;color:#b81e48}
+input[type=range]{width:100%;accent-color:#b81e48;height:30px}
+.resultado{background:#f8d9de;border-radius:20px;padding:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:center}
+.resultado b{display:block;font:900 30px Fraunces,serif;color:#8d1235;line-height:1.1}
+.resultado span{font-size:13px;color:#6e5458}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:900px){.festas .wrap{grid-template-columns:1fr}}
+@media(max-width:480px){.calc{padding:24px}.row2{grid-template-columns:1fr}.resultado b{font-size:24px}}
+</style>
+<section class="festas" id="festas">
+  <div class="wrap">
+    <div class="reveal">
+      <h2>Throwing a <em>party?</em> We'll do the math.</h2>
+      <p class="lead">Tell us how many guests are coming and the type of event. We instantly show the right cake size and number of sweets, and you can send a quote request right away.</p>
+    </div>
+    <form class="calc reveal d1" id="calc" novalidate>
+      <div><div style="font-weight:700;font-size:14px;margin-bottom:8px">Type of event</div><div class="tipos" id="tipos" role="group" aria-label="Type of event"></div></div>
+      <div>
+        <div class="conv"><label for="convidados">Guests</label><output id="conv-out">40</output></div>
+        <input type="range" id="convidados" min="10" max="200" step="5" value="40">
+      </div>
+      <div class="resultado" aria-live="polite">
+        <div><b id="r-bolo">4 kg</b><span>of cake</span></div>
+        <div><b id="r-doces">200</b><span>sweets</span></div>
+        <div><b id="r-andares">2</b><span>tiers</span></div>
+      </div>
+      <div class="row2">
+        <label>Party date<input type="date" id="f-data"></label>
+        <label>Favorite flavor<select id="f-sabor"><option>Belgian chocolate</option><option>Strawberries and cream</option><option>Milk cream with berries</option><option>Dulce de leche with walnuts</option><option>Still deciding</option></select></label>
+      </div>
+      <button class="btn" type="submit" style="width:100%">Request a quote on WhatsApp</button>
+      <p style="margin:0;font-size:12.5px;color:#6e5458">Reference: about 100 g of cake and 5 sweets per guest.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ Nossa história ============ -->
+<style>
+.hist .wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:72px;align-items:center}
+.duo{position:relative;aspect-ratio:1/1.1}
+.duo .a{position:absolute;inset:0 22% 18% 0;border-radius:32px;overflow:hidden}
+.duo .b{position:absolute;right:0;bottom:0;width:52%;aspect-ratio:4/5;border-radius:32px;overflow:hidden;border:8px solid var(--cream);box-shadow:0 30px 60px #2a111530}
+.duo img{width:100%;height:100%;object-fit:cover}
+.numeros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px;border-top:1px solid var(--line);padding-top:30px}
+.numeros b{display:block;font:900 clamp(34px,4vw,48px) Fraunces,serif;color:var(--rasp);line-height:1}
+.numeros span{font-size:14px;color:var(--soft)}
+.assin{font:italic 500 26px Fraunces,serif;margin-top:28px;color:var(--ink)}
+@media(max-width:900px){.hist .wrap{grid-template-columns:1fr;gap:48px}.duo{max-width:520px}}
+</style>
+<section class="hist" id="historia">
+  <div class="wrap">
+    <div class="duo reveal">
+      <div class="a"><img src="../imagens/torta.jpg" alt="Berry tart on a table with lemons and a whisk" loading="lazy"></div>
+      <div class="b"><img src="../imagens/brigadeiros.jpg" alt="Brigadeiros in a heart-shaped bowl with a wooden spoon" loading="lazy"></div>
+    </div>
+    <div class="reveal d1">
+      <h2>It started in a <em>home kitchen.</em></h2>
+      <p class="lead" style="margin-top:22px">Doce Ofício was born from family recipes and the wish to make sweets the right way: no rush, no shortcuts, and ingredients we actually recognize. Every order is made for your day, never from stock.</p>
+      <p class="lead">Today we're a small studio, but the care is the same as in our very first cake.</p>
+      <div class="numeros">
+        <div><b data-conta="48">0</b><span>hours of notice for every order</span></div>
+        <div><b data-conta="100" data-suf="%">0</b><span>handmade, no preservatives</span></div>
+        <div><b data-conta="5">0</b><span>signature house recipes</span></div>
+      </div>
+      <div class="assin">— The Doce Ofício team</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Como pedir ============ -->
+<style>
+.passos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;counter-reset:p}
+.passo{background:var(--card);border-radius:28px;padding:34px;position:relative;overflow:hidden}
+.passo::before{counter-increment:p;content:counter(p);position:absolute;right:20px;top:-14px;font:900 120px Fraunces,serif;color:var(--blush);line-height:1}
+.passo h3{font-size:26px;margin:54px 0 8px;position:relative}
+.passo p{margin:0;color:var(--soft);position:relative}
+.passo svg{position:relative}
+@media(max-width:860px){.passos{grid-template-columns:1fr}}
+</style>
+<section id="como-pedir" style="padding-top:0">
+  <div class="wrap">
+    <div class="topo-sec reveal"><h2>Ordering is <em>simple.</em></h2></div>
+    <div class="passos">
+      <div class="passo reveal"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#b81e48" stroke-width="1.8" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><h3>Fill your bag</h3><p>Pick your sweets and quantities right on the menu.</p></div>
+      <div class="passo reveal d1"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#b81e48" stroke-width="1.8" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12Z"/></svg><h3>Send it on WhatsApp</h3><p>Your order arrives ready, with the total. We confirm date and payment.</p></div>
+      <div class="passo reveal d2"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#b81e48" stroke-width="1.8" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><h3>Get it fresh</h3><p>We deliver to your door, or you pick it up at the studio.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Galeria ============ -->
+<style>
+.galeria{background:var(--card)}
+.mosaico{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px;gap:14px}
+.mosaico button{border:0;padding:0;border-radius:22px;overflow:hidden;cursor:zoom-in;position:relative;background:var(--line)}
+.mosaico img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .4s}
+.mosaico button:hover img{transform:scale(1.08)}
+.mosaico .g1{grid-column:span 2;grid-row:span 2}
+.lightbox{position:fixed;inset:0;z-index:90;background:#1a080bee;display:none;place-items:center;padding:24px}
+.lightbox.on{display:grid;animation:fade .3s}
+.lightbox img{max-height:84vh;max-width:min(1100px,100%);border-radius:20px;box-shadow:0 30px 80px #000}
+.lightbox p{color:#f3dfd6;text-align:center;margin:14px 0 0}
+.lb-x{position:absolute;top:18px;right:18px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#2a1115;font-size:24px;cursor:pointer}
+@keyframes fade{from{opacity:0}}
+@media(max-width:760px){.mosaico{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:160px}}
+</style>
+<section class="galeria" id="galeria">
+  <div class="wrap">
+    <div class="topo-sec reveal"><div><h2>From our <em>display case</em></h2><p class="lead">Tap a photo for a closer look.</p></div></div>
+    <div class="mosaico reveal" id="mosaico"></div>
+  </div>
+</section>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged photo"><button class="lb-x" id="lb-x" aria-label="Close">×</button><figure style="margin:0"><img id="lb-img" alt=""><p id="lb-cap"></p></figure></div>
+
+<!-- ============ Dúvidas ============ -->
+<style>
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:68px;font:700 19px "DM Sans",sans-serif}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:32px;height:32px;border-radius:50%;background:var(--blush) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b81e48' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/16px no-repeat;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 22px;color:var(--soft);max-width:60ch}
+@media(max-width:860px){.faq .wrap{grid-template-columns:1fr;gap:20px}}
+</style>
+<section class="faq" id="duvidas">
+  <div class="wrap">
+    <div class="reveal"><h2>Any <em>questions?</em></h2><p class="lead" style="margin-top:18px">If yours isn't here, message us on WhatsApp and we'll reply quickly.</p></div>
+    <div class="reveal d1" id="faq"></div>
+  </div>
+</section>
+
+<!-- ============ Chamada final + Rodapé ============ -->
+<style>
+.final{background:var(--rasp);color:#fff;text-align:center;padding:120px 0;position:relative;overflow:hidden}
+.final h2{font-size:clamp(44px,7vw,92px)}.final h2 em{color:#ffd3dc}
+.final p{color:#ffe2e8;font-size:19px;margin:20px auto 34px;max-width:46ch}
+.final .btn{background:#fff;color:var(--rasp-d)}.final .btn:hover{background:var(--cocoa);color:#fff}
+footer{background:var(--cocoa);color:#d7c2bc;padding:56px 0 34px;font-size:15px}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+footer h4{color:#fff;font:700 15px "DM Sans",sans-serif;margin:0 0 12px}
+footer a{color:#f3dfd6;text-decoration:none}footer a:hover{color:#fff;text-decoration:underline}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.redes{display:flex;gap:10px;margin-top:16px}
+.redes a{width:44px;height:44px;border-radius:50%;background:#ffffff14;display:grid;place-items:center}
+.creditos{border-top:1px solid #ffffff1a;margin-top:40px;padding-top:22px;font-size:13px;color:#a8908b;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:760px){footer .cols{grid-template-columns:1fr}}
+</style>
+<section class="final">
+  <div class="wrap reveal">
+    <h2>Feeling <em>tempted?</em></h2>
+    <p>Fill your bag now or talk to us directly. Your treat starts being made as soon as the order is confirmed.</p>
+    <a class="btn" id="wa-final" href="#" target="_blank" rel="noopener">Chat on WhatsApp</a>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="logo" style="color:#fff"><span>Doce <i style="color:#f4a3b5">Ofício</i></span></div>
+        <p style="margin:12px 0 0;max-width:36ch">Made-to-order artisan bakery with house recipes and real ingredients.</p>
+        <div class="redes">
+          <a id="l-insta" href="#" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg></a>
+          <a id="l-face" href="#" target="_blank" rel="noopener" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.5V11H7v4h3v7h4v-7h3l1-4h-4V8.6c0-.4.3-.6.6-.6Z"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Hours</h4><ul><li id="i-horario"></li><li id="i-endereco"></li></ul></div>
+      <div><h4>Explore</h4><ul><li><a href="#cardapio">Menu</a></li><li><a href="#festas">Parties and events</a></li><li><a href="#historia">Our story</a></li><li><a href="#duvidas">FAQ</a></li></ul></div>
+    </div>
+    <div class="creditos"><span>© <span id="ano"></span> Doce Ofício · Portfolio concept project</span><span>Photos: Unsplash (Jasmine Bartel, Hybrid Storytellers, Evan Brorby, Felippe Lopes, Jennifer Pallian, The Frosted Cake Studio)</span></div>
+  </div>
+</footer>
+
+<!-- ============ Sacola (gaveta) ============ -->
+<style>
+.veu{position:fixed;inset:0;background:#1a080b80;z-index:60;opacity:0;pointer-events:none;transition:opacity .35s}
+.veu.on{opacity:1;pointer-events:auto}
+.gaveta{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--cream);z-index:70;transform:translateX(100%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s .45s;display:flex;flex-direction:column}
+.gaveta.on{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.7,.2,1);box-shadow:-20px 0 60px #0003}
+.g-topo{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid var(--line)}
+.g-topo h3{font-size:28px}
+.g-x{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:22px;cursor:pointer}
+.g-itens{flex:1;overflow:auto;padding:8px 24px}
+.item{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.item img{width:72px;height:72px;border-radius:16px;object-fit:cover}
+.item b{display:block;font-size:15px}.item small{color:var(--soft)}
+.qtd{display:flex;align-items:center;gap:4px;margin-top:6px}
+.qtd button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;cursor:pointer}
+.qtd span{min-width:26px;text-align:center;font-weight:700}
+.item .sub{font:700 17px Fraunces,serif;color:var(--rasp)}
+.vazio{text-align:center;color:var(--soft);padding:60px 10px}
+.vazio svg{margin:0 auto 14px}
+.g-pe{padding:20px 24px 24px;border-top:1px solid var(--line);display:grid;gap:12px;background:var(--card)}
+.g-pe label{display:grid;gap:6px;font-size:13px;font-weight:700}
+.g-pe input,.g-pe select{font:16px "DM Sans",sans-serif;min-height:46px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink);width:100%}
+.total{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
+.total b{font:900 30px Fraunces,serif;color:var(--rasp)}
+.erro{color:#c0392b;font-size:13px;min-height:1em;margin:0}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,120px);background:var(--cocoa);color:#fff;padding:14px 22px;border-radius:999px;z-index:80;font-weight:700;transition:transform .4s cubic-bezier(.2,.7,.2,1);display:flex;gap:10px;align-items:center;box-shadow:0 14px 30px #0004}
+.toast.on{transform:translate(-50%,0)}
+.wa{position:fixed;right:20px;bottom:20px;z-index:30;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 28px #0004;transition:transform .25s}
+.wa:hover{transform:scale(1.08)}
+</style>
+<div class="veu" id="veu"></div>
+<aside class="gaveta" id="gaveta" aria-label="Your bag" aria-hidden="true">
+  <div class="g-topo"><h3>Your bag</h3><button class="g-x" id="fechar-sacola" aria-label="Close bag">×</button></div>
+  <div class="g-itens" id="itens"></div>
+  <div class="g-pe" id="g-pe">
+    <div class="total"><span>Total</span><b id="total">R$ 0,00</b></div>
+    <div class="row2" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <label>Your name<input id="s-nome" autocomplete="name" placeholder="What should we call you?"></label>
+      <label>For when?<input type="date" id="s-data"></label>
+    </div>
+    <label>Delivery<select id="s-entrega"><option>Deliver to my address</option><option>Pickup at the studio</option></select></label>
+    <p class="erro" id="s-erro"></p>
+    <button class="btn" id="enviar" type="button" style="width:100%">Send order on WhatsApp</button>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+<a class="wa" id="wa-flut" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.7 15l-1.3 5 5.1-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.3-.7-2.8-1.2-4.6-4.1-4.7-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg></a>
+
+<script>
+{
+/* =========================================================
+   CONFIGURAÇÃO — edite só esta parte
+   ========================================================= */
+const LOJA = {
+  whatsapp: "5585900000000",            // DDI + DDD + número, só dígitos
+  instagram: "https://instagram.com/",
+  facebook: "https://facebook.com/",
+  endereco: "Studio in the Aldeota neighborhood",
+  horario: "Mon–Sat · 9am to 6pm"
+};
+
+// preco em número (use ponto para centavos)
+const PRODUTOS = [
+  {id:"bolo",  nome:"Belgian chocolate cake", desc:"Three layers of moist sponge, creamy brigadeiro filling and dark chocolate ganache.", preco:95,  unidade:"1 kg",    categoria:"Cakes",    selo:"Bestseller", foto:"../imagens/bolo-chocolate.jpg"},
+  {id:"torta", nome:"Berry tart", desc:"Buttery crust, vanilla cream and fresh fruit on top.", preco:110, unidade:"whole", categoria:"Tarts",   selo:"",           foto:"../imagens/torta.jpg"},
+  {id:"brig",  nome:"Gourmet brigadeiros", desc:"Twelve pieces in assorted flavors: classic, pistachio and milk.", preco:48,  unidade:"12 pcs",  categoria:"Sweets", selo:"",           foto:"../imagens/brigadeiros.jpg"},
+  {id:"cook",  nome:"Stuffed cookies", desc:"Crispy outside, soft inside, with chocolate chunks and sea salt.", preco:36,  unidade:"6 pcs",   categoria:"Sweets", selo:"New",   foto:"../imagens/cookies.jpg"},
+  {id:"cup",   nome:"Decorated cupcakes", desc:"Vanilla sponge with buttercream in your party's colors.", preco:54,  unidade:"6 pcs",   categoria:"Cakes",    selo:"",           foto:"../imagens/cupcakes.jpg"}
+];
+
+const GALERIA = [
+  ["../imagens/capa.jpg","Strawberry naked cake"],["../imagens/cookies.jpg","Stuffed cookies"],["../imagens/cupcakes.jpg","Decorated cupcakes"],
+  ["../imagens/brigadeiros.jpg","Gourmet brigadeiros"],["../imagens/torta.jpg","Berry tart"]
+];
+
+const FAQ = [
+  ["How far in advance do I need to order?","We ask for 48 hours for most items. For party cakes with more than two tiers, one week is ideal."],
+  ["Do you deliver?","Yes, we deliver across the city. The fee depends on the neighborhood and is shared when we confirm your order on WhatsApp."],
+  ["What payment methods do you accept?","Pix (Brazilian instant payment), credit and debit cards. For party orders, we ask for a 50% deposit to hold the date."],
+  ["Can I customize flavors and decorations?","Yes. Cakes and cupcakes can have custom colors, themes and flavor combinations. Tell us your idea when you order."],
+  ["Do you have lactose-free or gluten-free options?","Some recipes can be adapted. Ask us on WhatsApp before placing your order."]
+];
+/* ================= fim da configuração ================= */
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const brl = n => n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const wa = t => `https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent(t)}`;
+const abrirLink = url => { const a=document.createElement("a"); a.href=url; a.target="_blank"; a.rel="noopener"; document.body.appendChild(a); a.click(); a.remove(); };
+const hoje = new Date(); const pad = n => String(n).padStart(2,"0");
+const minData = (d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`)(new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate()+2));
+const dataBR = v => v ? v.split("-").reverse().join("/") : "";
+
+/* faixa */
+const frase = ["Party cakes","Tarts","Gourmet brigadeiros","Cookies","Cupcakes","Handmade","Made to order"];
+$("#trilho").innerHTML = [...frase,...frase].map(f=>`<span>${f}</span>`).join("");
+
+/* cardápio */
+const cats = ["All",...new Set(PRODUTOS.map(p=>p.categoria))];
+let filtro = "All";
+function renderFiltros(){
+  $("#filtros").innerHTML = cats.map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===filtro}">${esc(c)}</button>`).join("");
+}
+function renderGrade(){
+  const lista = PRODUTOS.filter(p=>filtro==="All"||p.categoria===filtro);
+  $("#grade").innerHTML = lista.map((p,i)=>`
+    <article class="prod reveal on ${filtro==="All"&&i===0?"destaque":""}">
+      <div class="foto"><img src="${esc(p.foto)}" alt="${esc(p.nome)}" loading="lazy">${p.selo?`<span class="selo">${esc(p.selo)}</span>`:""}</div>
+      <div class="corpo">
+        <h3>${esc(p.nome)}</h3>
+        <p>${esc(p.desc)}</p>
+        <div class="pe">
+          <span class="preco">${brl(p.preco)} <small>/ ${esc(p.unidade)}</small></span>
+          <button class="add" type="button" data-id="${esc(p.id)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button>
+        </div>
+      </div>
+    </article>`).join("");
+}
+$("#filtros").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;filtro=b.dataset.c;renderFiltros();renderGrade();});
+
+/* sacola */
+let sacola = {};
+try{ sacola = JSON.parse(localStorage.getItem("doce-sacola")||"{}") || {}; }catch(_){ sacola = {}; }
+const salvar = () => { try{ localStorage.setItem("doce-sacola",JSON.stringify(sacola)); }catch(_){} };
+const qtdTotal = () => Object.values(sacola).reduce((a,b)=>a+b,0);
+const valorTotal = () => Object.entries(sacola).reduce((s,[id,q])=>{const p=PRODUTOS.find(x=>x.id===id);return s+(p?p.preco*q:0)},0);
+
+function renderSacola(){
+  const ids = Object.keys(sacola).filter(id=>PRODUTOS.some(p=>p.id===id)&&sacola[id]>0);
+  $("#contador").textContent = qtdTotal();
+  $("#total").textContent = brl(valorTotal());
+  $("#g-pe").style.display = ids.length ? "grid" : "none";
+  $("#itens").innerHTML = ids.length ? ids.map(id=>{const p=PRODUTOS.find(x=>x.id===id);return `
+    <div class="item">
+      <img src="${esc(p.foto)}" alt="">
+      <div><b>${esc(p.nome)}</b><small>${brl(p.preco)} / ${esc(p.unidade)}</small>
+        <div class="qtd"><button type="button" data-menos="${esc(id)}" aria-label="Decrease">−</button><span>${sacola[id]}</span><button type="button" data-mais="${esc(id)}" aria-label="Increase">+</button></div></div>
+      <span class="sub">${brl(p.preco*sacola[id])}</span>
+    </div>`}).join("") : `<div class="vazio"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Your bag is empty.<br>How about starting with the chocolate cake?</div>`;
+}
+function abrir(on){
+  $("#gaveta").classList.toggle("on",on); $("#veu").classList.toggle("on",on);
+  $("#gaveta").setAttribute("aria-hidden",String(!on));
+  if(on) $("#fechar-sacola").focus();
+}
+let tt;
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("on"),2200); }
+
+$("#grade").addEventListener("click",e=>{
+  const b=e.target.closest(".add"); if(!b) return;
+  const id=b.dataset.id; sacola[id]=(sacola[id]||0)+1; salvar(); renderSacola();
+  const p=PRODUTOS.find(x=>x.id===id);
+  b.classList.add("ok"); b.innerHTML="Added ✓"; setTimeout(()=>{b.classList.remove("ok");b.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add'},1400);
+  const sb=$("#abrir-sacola"); sb.classList.remove("pulse"); void sb.offsetWidth; sb.classList.add("pulse");
+  toast(`${p.nome} in your bag`);
+});
+$("#itens").addEventListener("click",e=>{
+  const m=e.target.closest("[data-mais]"), n=e.target.closest("[data-menos]");
+  if(m){ sacola[m.dataset.mais]++; }
+  if(n){ const id=n.dataset.menos; sacola[id]--; if(sacola[id]<=0) delete sacola[id]; }
+  if(m||n){ salvar(); renderSacola(); }
+});
+$("#abrir-sacola").addEventListener("click",()=>abrir(true));
+$("#fechar-sacola").addEventListener("click",()=>abrir(false));
+$("#veu").addEventListener("click",()=>abrir(false));
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ abrir(false); fecharLB(); } });
+$("#s-data").min = minData;
+$("#enviar").addEventListener("click",()=>{
+  const nome=$("#s-nome").value.trim(), data=$("#s-data").value;
+  if(nome.length<2||!data){ $("#s-erro").textContent="Please fill in your name and the order date."; return; }
+  $("#s-erro").textContent="";
+  const linhas = Object.entries(sacola).map(([id,q])=>{const p=PRODUTOS.find(x=>x.id===id);return p?`• ${q}x ${p.nome} (${p.unidade}) — ${brl(p.preco*q)}`:""}).filter(Boolean);
+  const msg = `Hi! I'm ${nome} and I would like to place an order:\n\n${linhas.join("\n")}\n\nTotal: ${brl(valorTotal())}\nFor: ${dataBR(data)}\n${$("#s-entrega").value}`;
+  abrirLink(wa(msg));
+});
+
+/* calculadora de festa */
+const TIPOS = ["Birthday","Wedding","Baby shower","Corporate","Other"];
+let tipo = TIPOS[0];
+const renderTipos = () => $("#tipos").innerHTML = TIPOS.map(t=>`<button type="button" aria-pressed="${t===tipo}">${t}</button>`).join("");
+$("#tipos").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tipo=b.textContent;renderTipos();});
+function calcular(){
+  const c=+$("#convidados").value;
+  $("#conv-out").textContent=c;
+  const kg=Math.max(1,Math.ceil(c*0.1*2)/2);
+  $("#r-bolo").textContent=(kg%1?kg.toString().replace(".",","):kg)+" kg";
+  $("#r-doces").textContent=Math.ceil(c*5/10)*10;
+  $("#r-andares").textContent=c<=30?1:c<=80?2:c<=140?3:4;
+}
+$("#convidados").addEventListener("input",calcular);
+$("#f-data").min = minData;
+$("#calc").addEventListener("submit",e=>{
+  e.preventDefault();
+  const msg=`Hi! I'd like a quote for a party:\n\nEvent: ${tipo}\nGuests: ${$("#convidados").value}\nWebsite suggestion: ${$("#r-bolo").textContent} of cake (${$("#r-andares").textContent} tier(s)) and ${$("#r-doces").textContent} sweets\nFlavor: ${$("#f-sabor").value}` + ($("#f-data").value?`\nDate: ${dataBR($("#f-data").value)}`:"");
+  abrirLink(wa(msg));
+});
+
+/* galeria + lightbox */
+$("#mosaico").innerHTML = GALERIA.map((g,i)=>`<button type="button" class="g${i+1}" data-i="${i}" aria-label="Enlarge photo: ${esc(g[1])}"><img src="${esc(g[0])}" alt="${esc(g[1])}" loading="lazy"></button>`).join("");
+const lb=$("#lightbox");
+function fecharLB(){ lb.classList.remove("on"); }
+$("#mosaico").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const g=GALERIA[+b.dataset.i];$("#lb-img").src=g[0];$("#lb-img").alt=g[1];$("#lb-cap").textContent=g[1];lb.classList.add("on");$("#lb-x").focus();});
+$("#lb-x").addEventListener("click",fecharLB);
+lb.addEventListener("click",e=>{ if(e.target===lb) fecharLB(); });
+
+/* FAQ */
+$("#faq").innerHTML = FAQ.map((f,i)=>`<details ${i===0?"open":""}><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join("");
+
+/* links e textos */
+const geral = wa("Hi! I found Doce Ofício's website and would like to place an order.");
+$("#wa-final").href = geral; $("#wa-flut").href = geral;
+$("#l-insta").href = LOJA.instagram; $("#l-face").href = LOJA.facebook;
+$("#i-horario").textContent = LOJA.horario; $("#i-endereco").textContent = LOJA.endereco;
+$("#ano").textContent = hoje.getFullYear();
+
+/* cabeçalho ao rolar */
+const topo=$("#topo");
+addEventListener("scroll",()=>topo.classList.toggle("scrolled",scrollY>20),{passive:true});
+
+/* animações ao aparecer + contadores */
+const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function conta(el){
+  const alvo=+el.dataset.conta, suf=el.dataset.suf||"";
+  if(reduz){ el.textContent=alvo+suf; return; }
+  const t0=performance.now(), dur=1400;
+  const passo=t=>{ const k=Math.min(1,(t-t0)/dur); el.textContent=Math.round(alvo*(1-Math.pow(1-k,3)))+suf; if(k<1) requestAnimationFrame(passo); };
+  requestAnimationFrame(passo);
+}
+const obs = new IntersectionObserver(es=>es.forEach(en=>{
+  if(!en.isIntersecting) return;
+  en.target.classList.add("on");
+  en.target.querySelectorAll("[data-conta]").forEach(conta);
+  obs.unobserve(en.target);
+}),{threshold:.15});
+document.querySelectorAll(".reveal").forEach(el=>obs.observe(el));
+
+renderFiltros(); renderGrade(); renderSacola(); renderTipos(); calcular();
+}
+</script>
+<style id="i18n-sw-css">.i18n-sw{position:fixed;left:16px;bottom:16px;z-index:60;display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(20,20,20,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.25);font:600 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;letter-spacing:.06em}.i18n-sw a{color:#e9e6e1;text-decoration:none;padding:8px 10px;border-radius:999px;min-width:36px;text-align:center}.i18n-sw a:hover{background:rgba(255,255,255,.12)}.i18n-sw a[aria-current=true]{background:#fff;color:#111}.i18n-sw a:focus-visible{outline:2px solid #fff;outline-offset:2px}</style><nav class="i18n-sw" aria-label="Language"><a href="../" hreflang="pt" lang="pt" aria-current="false">PT</a><a href="./" hreflang="en" lang="en" aria-current="true">EN</a><a href="../es/" hreflang="es" lang="es" aria-current="false">ES</a></nav>
+</body>
+</html>
